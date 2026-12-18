@@ -29,6 +29,19 @@ case "$1" in
     fi
     ;;
   disable)
+    # qt6-tools is only an optional dependency
+    if ! command -v qdbus6 >/dev/null; then
+      echo "qdbus6 not found: install qt6-tools to clear the file history" >&2
+      exit 1
+    fi
+    # History goes first: until the keys below are written the setting still
+    # reads as enabled, so a failure here leaves the toggle retryable.
+    # Drops the recorded file events and keeps linked resources such as Favorites
+    qdbus6 org.kde.ActivityManager /ActivityManager/Resources/Scoring \
+      org.kde.ActivityManager.ResourcesScoring.DeleteRecentStats "" 0 everything >/dev/null || exit $?
+    # The recent documents list GTK and KDE applications share
+    rm -f "$xbelFile" || exit $?
+
     # 2: remember no application
     kwriteconfig6 --file kactivitymanagerd-pluginsrc --group "$scoringGroup" --key "what-to-remember" --notify "2" || exit $?
 
@@ -36,12 +49,6 @@ case "$1" in
 
     kwriteconfig6 --file kioslaverc --group "recentlyused" --key "LocationsEnabled" "false" || exit $?
     kwriteconfig6 --file kioslaverc --group "recentlyused" --key "FilesEnabled" "false" || exit $?
-
-    # Drops the recorded file events and keeps linked resources such as Favorites
-    qdbus6 org.kde.ActivityManager /ActivityManager/Resources/Scoring \
-      org.kde.ActivityManager.ResourcesScoring.DeleteRecentStats "" 0 everything >/dev/null || exit $?
-    # The recent documents list GTK and KDE applications share
-    rm -f "$xbelFile" || exit $?
 
     # Hide the "Recent" places in the file manager
     if [[ -f "$xbelUserFile" ]]; then

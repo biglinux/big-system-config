@@ -8,6 +8,7 @@ failed or unsupported toggle must exit non-zero.
 """
 
 import os
+import shutil
 import subprocess
 import textwrap
 from pathlib import Path
@@ -329,6 +330,32 @@ def test_recent_files_keeps_favorites_and_running_apps(sandbox):
     calls = sandbox.calls()
     assert any("DeleteRecentStats  0 everything" in c for c in calls)
     assert not any(c.split()[0] in {"killall", "systemctl", "balooctl6"} for c in calls)
+
+
+@pytest.mark.parametrize("qdbus6", ["missing", "failing"])
+def test_recent_files_disable_stays_retryable(sandbox, tmp_path, qdbus6):
+    recent = sandbox.home / ".local/share/recently-used.xbel"
+    recent.parent.mkdir(parents=True)
+    recent.write_text("<xbel/>")
+    script = "usability/recentFilesRun.sh"
+    assert sandbox.run(script, "enable").returncode == 0
+
+    fake = Path(sandbox.env["FAKE_BIN"]) / "qdbus6"
+    env = {}
+    if qdbus6 == "missing":
+        fake.unlink()
+        tools = tmp_path / "tools"
+        tools.mkdir()
+        for tool in ("grep", "cut", "tail", "mkdir", "dirname", "mv", "rm", "sed"):
+            (tools / tool).symlink_to(shutil.which(tool))
+        env["PATH"] = f"{fake.parent}:{tools}"
+    else:
+        fake.write_text("#!/bin/bash\nexit 1\n")
+
+    assert sandbox.run(script, "disable", **env).returncode != 0
+    # Nothing was committed: the history is still there and the toggle still reads on
+    assert recent.exists()
+    assert sandbox.check("usability/recentFiles.sh", XDG_CURRENT_DESKTOP="KDE", **env) == "true"
 
 
 # --- check output contract -------------------------------------------------------------
