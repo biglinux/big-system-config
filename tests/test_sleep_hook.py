@@ -98,6 +98,20 @@ def test_gnome_state_survives_reboot(gnome, tmp_path):
     assert gnome._load_state() == []
 
 
+def test_gnome_failed_save_keeps_pending_reenable(gnome, monkeypatch):
+    theme = "user-theme@gnome-shell-extensions.gcampax.github.com"
+    gnome._save_state([theme])
+
+    def disk_full(*_args):
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(os, "replace", disk_full)
+    with pytest.raises(OSError):
+        gnome._save_state([theme])
+
+    assert gnome._load_state() == [theme]
+
+
 def test_gnome_corrupt_state_is_ignored(gnome):
     gnome.STATE_FILE.parent.mkdir(parents=True)
     gnome.STATE_FILE.write_text("{not json")

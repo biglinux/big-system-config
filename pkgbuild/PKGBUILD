@@ -17,7 +17,7 @@ optdepends=(
     'paru: alternative AUR helper for optional AI applications'
     'plymouth: boot animation message toggle'
     'power-profiles-daemon: CPU performance profile toggle'
-    'qt6-tools: qdbus6 support for KDE checks'
+    'qt6-tools: qdbus6 for KDE toggles, required to clear the recent files history'
     'upower: suspend at a configured critical battery level'
     'xfconf: XFCE automatic suspend configuration'
     'xdg-terminal-exec: open a terminal for optional AUR installations'
@@ -32,6 +32,7 @@ source=("${pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 provides=('biglinux-settings')
 conflicts=('biglinux-settings')
+replaces=('biglinux-settings')
 backup=('etc/biglinux/sleep.conf')
 install=big-system-config.install
 

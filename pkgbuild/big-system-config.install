@@ -14,30 +14,37 @@ _migrate_sleep_conf() {
     local saved="$conf.pacsave"
     [ -f "$saved" ] && [ -f "$conf" ] || return 0
 
-    local key value migrated=0
-    for key in backlight network; do
-        # Last value of the key inside [handlers], case-insensitive
-        value="$(awk -v key="$key" '
-            /^[[:space:]]*\[/ { in_handlers = (tolower($0) ~ /^[[:space:]]*\[handlers\][[:space:]]*$/); next }
-            in_handlers {
-                line = $0; sub(/[#;].*/, "", line)
-                n = index(line, "="); if (!n) next
-                k = tolower(substr(line, 1, n - 1)); gsub(/[[:space:]]/, "", k)
-                v = tolower(substr(line, n + 1)); gsub(/[[:space:]]/, "", v)
-                if (k == key) last = v
-            }
-            END { print last }' "$saved")"
-        case "$value" in
-            true|false) ;;
-            *) continue ;;
-        esac
+    # Parsed with the settings of the sleep hook's _load_config, so a handler
+    # migrates only with the value the hook would have read; a key the hook
+    # cannot read keeps the default.
+    # kept: _load_config folds unreadable values into false, which this must
+    # tell apart; tests/test_package_migration.py checks both agree.
+    local values key value migrated=0
+    values="$(python3 -I - "$saved" <<'PY'
+import configparser
+import sys
+
+config = configparser.ConfigParser(strict=False, inline_comment_prefixes=("#", ";"))
+try:
+    config.read(sys.argv[1])
+except (configparser.Error, UnicodeDecodeError):
+    sys.exit()
+for key in ("backlight", "network"):
+    try:
+        print(f"{key}={str(config.getboolean('handlers', key)).lower()}")
+    except (configparser.Error, ValueError):
+        pass
+PY
+)"
+    while IFS='=' read -r key value; do
+        [ -n "$key" ] || continue
         if grep -qiE "^[[:space:]]*${key}[[:space:]]*=" "$conf"; then
             sed -i -E "s/^[[:space:]]*${key}[[:space:]]*=.*/$key=$value/I" "$conf"
         else
             printf '%s=%s\n' "$key" "$value" >> "$conf"
         fi
         migrated=1
-    done
+    done <<< "$values"
 
     if [ "$migrated" = 1 ]; then
         mv -f "$saved" "$saved.migrated"

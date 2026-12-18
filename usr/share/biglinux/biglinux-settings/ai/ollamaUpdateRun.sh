@@ -4,8 +4,6 @@
 export TEXTDOMAINDIR="/usr/share/locale"
 export TEXTDOMAIN=biglinux-settings
 
-# Arguments
-
 # Detect installed Ollama variants
 installedPkgs=""
 for pkg in ollama ollama-vulkan ollama-cuda ollama-rocm; do
@@ -17,7 +15,7 @@ done
 if [ -z "$installedPkgs" ]; then
   gettext "No Ollama packages are installed. Enable an Ollama variant first."
   echo
-  exit 0
+  exit 1
 fi
 
 updateTask() {

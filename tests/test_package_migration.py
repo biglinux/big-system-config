@@ -6,8 +6,10 @@ Realtek Wi-Fi protection was silently disabled and the adapter did not come
 back after the next suspend. post_install must restore the user's choices.
 """
 
+import importlib
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -70,6 +72,53 @@ def test_reads_only_the_handlers_section_and_tolerates_formatting(tmp_path):
     )
     assert run_post_install(conf).returncode == 0
     assert handlers(conf) == {"backlight": "true", "network": "true"}
+
+
+@pytest.fixture
+def hook_reads(monkeypatch):
+    """The handler states the sleep hook's own config loader reads from a file."""
+    monkeypatch.syspath_prepend(str(ROOT / "usr/lib/biglinux"))
+    for name in [m for m in sys.modules if m == "sleep" or m.startswith("sleep.")]:
+        monkeypatch.delitem(sys.modules, name)
+    hook = importlib.import_module("sleep.main")
+
+    def read(path: Path) -> dict[str, bool]:
+        monkeypatch.setattr(hook, "CONFIG_FILE", path)
+        return hook._load_config()
+
+    return read
+
+
+@pytest.mark.parametrize(
+    "saved_text",
+    [
+        "[handlers]\nnetwork=yes\n",
+        "[handlers]\nnetwork=On\n",
+        "[handlers]\nnetwork=1\n",
+        "[handlers]\nnetwork=no\n",
+        "[handlers]\nnetwork=OFF\n",
+        "[handlers]\nnetwork=0\n",
+        "[handlers]\nNetwork = TRUE  # on\n",
+        "[handlers]\nnetwork=off ; note\n",
+        "[handlers]\nnetwork=on#comment\n",
+        "[handlers]\nnetwork=o n\n",
+        "[handlers]\nnetwork=true;x\n",
+        "[handlers] # saved settings\nnetwork=on\n",
+        "[HANDLERS]\nnetwork=on\n",
+        "[handlers]\nnetwork=on\nnetwork:off\n",
+        "[handlers]\nbacklight:on\nnetwork=yes\n",
+    ],
+)
+def test_migration_agrees_with_the_hook(tmp_path, hook_reads, saved_text):
+    conf = tmp_path / "sleep.conf"
+    conf.write_text(DEFAULT)
+    saved = tmp_path / "sleep.conf.pacsave"
+    saved.write_text(saved_text)
+    before_upgrade = hook_reads(saved)
+
+    assert run_post_install(conf).returncode == 0
+
+    assert hook_reads(conf) == before_upgrade
 
 
 def test_without_pacsave_nothing_changes(tmp_path):
