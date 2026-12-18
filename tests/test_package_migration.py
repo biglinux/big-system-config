@@ -74,33 +74,35 @@ def test_reads_only_the_handlers_section_and_tolerates_formatting(tmp_path):
 
 
 def hook_reads(text: str) -> bool | None:
-    """network as the sleep hook's ConfigParser reads it; None when it rejects the value."""
+    """network as the sleep hook's ConfigParser reads it; None when it finds no usable value."""
     config = configparser.ConfigParser(strict=False, inline_comment_prefixes=("#", ";"))
     config.read_string(text)
     try:
         return config.getboolean("handlers", "network")
-    except ValueError:
+    except (configparser.Error, ValueError):
         return None
 
 
 @pytest.mark.parametrize(
-    "line",
+    "saved_text",
     [
-        "network=yes",
-        "network=On",
-        "network=1",
-        "network=no",
-        "network=OFF",
-        "network=0",
-        "  Network = TRUE  # on",
-        "network=off ; note",
-        "network=on#comment",
-        "network=o n",
-        "network=true;x",
+        "[handlers]\nnetwork=yes\n",
+        "[handlers]\nnetwork=On\n",
+        "[handlers]\nnetwork=1\n",
+        "[handlers]\nnetwork=no\n",
+        "[handlers]\nnetwork=OFF\n",
+        "[handlers]\nnetwork=0\n",
+        "[handlers]\nNetwork = TRUE  # on\n",
+        "[handlers]\nnetwork=off ; note\n",
+        "[handlers]\nnetwork=on#comment\n",
+        "[handlers]\nnetwork=o n\n",
+        "[handlers]\nnetwork=true;x\n",
+        "[handlers] # saved settings\nnetwork=on\n",
+        "[HANDLERS]\nnetwork=on\n",
+        "[handlers]\nnetwork=on\nnetwork:off\n",
     ],
 )
-def test_migration_agrees_with_the_hook(tmp_path, line):
-    saved_text = f"[handlers]\n{line}\n"
+def test_migration_agrees_with_the_hook(tmp_path, saved_text):
     expected = hook_reads(saved_text)
     conf = tmp_path / "sleep.conf"
     # A value no migration writes, so neither a skipped nor a wrong rewrite passes by chance
