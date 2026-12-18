@@ -16,14 +16,17 @@ _migrate_sleep_conf() {
 
     local key value migrated=0
     for key in backlight network; do
-        # Last value of the key inside [handlers], case-insensitive
+        # Last value of the key inside [handlers], read as the hook's ConfigParser
+        # does: whole-line comments, inline comments only after whitespace, and
+        # only the surrounding whitespace trimmed.
         value="$(awk -v key="$key" '
+            /^[[:space:]]*[#;]/ { next }
             /^[[:space:]]*\[/ { in_handlers = (tolower($0) ~ /^[[:space:]]*\[handlers\][[:space:]]*$/); next }
             in_handlers {
-                line = $0; sub(/[#;].*/, "", line)
+                line = $0; sub(/[[:space:]][#;].*/, "", line)
                 n = index(line, "="); if (!n) next
-                k = tolower(substr(line, 1, n - 1)); gsub(/[[:space:]]/, "", k)
-                v = tolower(substr(line, n + 1)); gsub(/[[:space:]]/, "", v)
+                k = tolower(substr(line, 1, n - 1)); gsub(/^[[:space:]]+|[[:space:]]+$/, "", k)
+                v = tolower(substr(line, n + 1)); gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
                 if (k == key) last = v
             }
             END { print last }' "$saved")"

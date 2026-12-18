@@ -6,6 +6,7 @@ Realtek Wi-Fi protection was silently disabled and the adapter did not come
 back after the next suspend. post_install must restore the user's choices.
 """
 
+import configparser
 import os
 import subprocess
 from pathlib import Path
@@ -72,17 +73,47 @@ def test_reads_only_the_handlers_section_and_tolerates_formatting(tmp_path):
     assert handlers(conf) == {"backlight": "true", "network": "true"}
 
 
+def hook_reads(text: str) -> bool | None:
+    """network as the sleep hook's ConfigParser reads it; None when it rejects the value."""
+    config = configparser.ConfigParser(strict=False, inline_comment_prefixes=("#", ";"))
+    config.read_string(text)
+    try:
+        return config.getboolean("handlers", "network")
+    except ValueError:
+        return None
+
+
 @pytest.mark.parametrize(
-    ("spelling", "expected"),
-    [("yes", "true"), ("On", "true"), ("1", "true"), ("no", "false"), ("OFF", "false"), ("0", "false")],
+    "line",
+    [
+        "network=yes",
+        "network=On",
+        "network=1",
+        "network=no",
+        "network=OFF",
+        "network=0",
+        "  Network = TRUE  # on",
+        "network=off ; note",
+        "network=on#comment",
+        "network=o n",
+        "network=true;x",
+    ],
 )
-def test_migrates_every_spelling_the_hook_reads(tmp_path, spelling, expected):
+def test_migration_agrees_with_the_hook(tmp_path, line):
+    saved_text = f"[handlers]\n{line}\n"
+    expected = hook_reads(saved_text)
     conf = tmp_path / "sleep.conf"
-    opposite = "false" if expected == "true" else "true"
-    conf.write_text(DEFAULT.replace("network=false", f"network={opposite}"))
-    (tmp_path / "sleep.conf.pacsave").write_text(f"[handlers]\nnetwork={spelling}\n")
+    # A value no migration writes, so neither a skipped nor a wrong rewrite passes by chance
+    before = {True: "false", False: "true", None: "untouched"}[expected]
+    conf.write_text(DEFAULT.replace("network=false", f"network={before}"))
+    (tmp_path / "sleep.conf.pacsave").write_text(saved_text)
+
     assert run_post_install(conf).returncode == 0
-    assert handlers(conf)["network"] == expected
+
+    if expected is None:
+        assert handlers(conf)["network"] == before
+    else:
+        assert handlers(conf)["network"] == str(expected).lower()
 
 
 def test_without_pacsave_nothing_changes(tmp_path):
