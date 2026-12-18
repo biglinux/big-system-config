@@ -7,6 +7,7 @@ over the real ones, so nothing on the host is touched.
 """
 
 import configparser
+import errno
 import fcntl
 import importlib
 import json
@@ -253,6 +254,22 @@ def test_backlight_resume_skips_unusable_state(backlight, tmp_path, content):
     backlight.STATE_FILE.parent.mkdir(parents=True)
     backlight.STATE_FILE.write_text(content)
     backlight.BacklightHandler().post_resume("suspend")
+    assert _brightness(screen) == 400
+
+
+def test_backlight_failed_save_leaves_no_stale_state(backlight, tmp_path, monkeypatch):
+    screen = _led(tmp_path / "backlight", "intel_backlight", 400, 1000)
+    backlight.STATE_FILE.parent.mkdir(parents=True)
+    backlight.STATE_FILE.write_text(json.dumps({str(screen): 0}))  # an earlier cycle
+
+    def disk_full(*_args):
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    monkeypatch.setattr(os, "replace", disk_full)
+    with pytest.raises(OSError):
+        backlight.BacklightHandler().pre_suspend("suspend")
+    backlight.BacklightHandler().post_resume("suspend")
+
     assert _brightness(screen) == 400
 
 
