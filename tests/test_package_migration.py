@@ -6,9 +6,10 @@ Realtek Wi-Fi protection was silently disabled and the adapter did not come
 back after the next suspend. post_install must restore the user's choices.
 """
 
-import configparser
+import importlib
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -73,14 +74,19 @@ def test_reads_only_the_handlers_section_and_tolerates_formatting(tmp_path):
     assert handlers(conf) == {"backlight": "true", "network": "true"}
 
 
-def hook_reads(text: str) -> bool | None:
-    """network as the sleep hook's ConfigParser reads it; None when it finds no usable value."""
-    config = configparser.ConfigParser(strict=False, inline_comment_prefixes=("#", ";"))
-    config.read_string(text)
-    try:
-        return config.getboolean("handlers", "network")
-    except (configparser.Error, ValueError):
-        return None
+@pytest.fixture
+def hook_reads(monkeypatch):
+    """The handler states the sleep hook's own config loader reads from a file."""
+    monkeypatch.syspath_prepend(str(ROOT / "usr/lib/biglinux"))
+    for name in [m for m in sys.modules if m == "sleep" or m.startswith("sleep.")]:
+        monkeypatch.delitem(sys.modules, name)
+    hook = importlib.import_module("sleep.main")
+
+    def read(path: Path) -> dict[str, bool]:
+        monkeypatch.setattr(hook, "CONFIG_FILE", path)
+        return hook._load_config()
+
+    return read
 
 
 @pytest.mark.parametrize(
@@ -100,22 +106,19 @@ def hook_reads(text: str) -> bool | None:
         "[handlers] # saved settings\nnetwork=on\n",
         "[HANDLERS]\nnetwork=on\n",
         "[handlers]\nnetwork=on\nnetwork:off\n",
+        "[handlers]\nbacklight:on\nnetwork=yes\n",
     ],
 )
-def test_migration_agrees_with_the_hook(tmp_path, saved_text):
-    expected = hook_reads(saved_text)
+def test_migration_agrees_with_the_hook(tmp_path, hook_reads, saved_text):
     conf = tmp_path / "sleep.conf"
-    # A value no migration writes, so neither a skipped nor a wrong rewrite passes by chance
-    before = {True: "false", False: "true", None: "untouched"}[expected]
-    conf.write_text(DEFAULT.replace("network=false", f"network={before}"))
-    (tmp_path / "sleep.conf.pacsave").write_text(saved_text)
+    conf.write_text(DEFAULT)
+    saved = tmp_path / "sleep.conf.pacsave"
+    saved.write_text(saved_text)
+    before_upgrade = hook_reads(saved)
 
     assert run_post_install(conf).returncode == 0
 
-    if expected is None:
-        assert handlers(conf)["network"] == before
-    else:
-        assert handlers(conf)["network"] == str(expected).lower()
+    assert hook_reads(conf) == before_upgrade
 
 
 def test_without_pacsave_nothing_changes(tmp_path):

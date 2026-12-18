@@ -17,6 +17,8 @@ _migrate_sleep_conf() {
     # Parsed with the settings of the sleep hook's _load_config, so a handler
     # migrates only with the value the hook would have read; a key the hook
     # cannot read keeps the default.
+    # kept: _load_config folds unreadable values into false, which this must
+    # tell apart; tests/test_package_migration.py checks both agree.
     local values key value migrated=0
     values="$(python3 -I - "$saved" <<'PY'
 import configparser
