@@ -72,6 +72,19 @@ def test_reads_only_the_handlers_section_and_tolerates_formatting(tmp_path):
     assert handlers(conf) == {"backlight": "true", "network": "true"}
 
 
+@pytest.mark.parametrize(
+    ("spelling", "expected"),
+    [("yes", "true"), ("On", "true"), ("1", "true"), ("no", "false"), ("OFF", "false"), ("0", "false")],
+)
+def test_migrates_every_spelling_the_hook_reads(tmp_path, spelling, expected):
+    conf = tmp_path / "sleep.conf"
+    opposite = "false" if expected == "true" else "true"
+    conf.write_text(DEFAULT.replace("network=false", f"network={opposite}"))
+    (tmp_path / "sleep.conf.pacsave").write_text(f"[handlers]\nnetwork={spelling}\n")
+    assert run_post_install(conf).returncode == 0
+    assert handlers(conf)["network"] == expected
+
+
 def test_without_pacsave_nothing_changes(tmp_path):
     conf = tmp_path / "sleep.conf"
     conf.write_text(DEFAULT)

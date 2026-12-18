@@ -27,8 +27,10 @@ _migrate_sleep_conf() {
                 if (k == key) last = v
             }
             END { print last }' "$saved")"
+        # The spellings configparser.getboolean reads in the sleep hook
         case "$value" in
-            true|false) ;;
+            true|yes|on|1) value=true ;;
+            false|no|off|0) value=false ;;
             *) continue ;;
         esac
         if grep -qiE "^[[:space:]]*${key}[[:space:]]*=" "$conf"; then
