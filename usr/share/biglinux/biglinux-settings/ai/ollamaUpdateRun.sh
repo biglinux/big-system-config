@@ -4,8 +4,6 @@
 export TEXTDOMAINDIR="/usr/share/locale"
 export TEXTDOMAIN=biglinux-settings
 
-# Arguments
-
 # Detect installed Ollama variants
 installedPkgs=""
 for pkg in ollama ollama-vulkan ollama-cuda ollama-rocm; do

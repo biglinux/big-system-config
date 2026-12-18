@@ -36,7 +36,6 @@ case "$1" in
     fi
     # History goes first: until the keys below are written the setting still
     # reads as enabled, so a failure here leaves the toggle retryable.
-    # Drops the recorded file events and keeps linked resources such as Favorites
     qdbus6 org.kde.ActivityManager /ActivityManager/Resources/Scoring \
       org.kde.ActivityManager.ResourcesScoring.DeleteRecentStats "" 0 everything >/dev/null || exit $?
     # The recent documents list GTK and KDE applications share
