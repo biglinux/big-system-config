@@ -97,6 +97,8 @@ class BacklightHandler(SleepHandler):
 
     def pre_suspend(self, sleep_type: str) -> None:
         state = _collect_state()
+        # A failed save must not leave an earlier cycle's brightness for resume.
+        STATE_FILE.unlink(missing_ok=True)
         save_state(STATE_FILE, state)
         log.info("Saved brightness for %d devices", len(state))
 

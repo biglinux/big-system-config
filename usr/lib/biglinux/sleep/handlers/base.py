@@ -15,8 +15,6 @@ log = logging.getLogger(__name__)
 def save_state(path: Path, data: dict) -> None:
     """Store what resume needs, replacing the file whole so it is never half read."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    # A failed save leaves no file, so resume never restores an earlier cycle's state.
-    path.unlink(missing_ok=True)
     fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as file:
