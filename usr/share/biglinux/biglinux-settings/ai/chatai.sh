@@ -24,7 +24,7 @@ elif [ "${1:-}" == "toggle" ]; then
   if is_plasma && command -v qdbus6 >/dev/null 2>&1 && command -v kpackagetool6 >/dev/null 2>&1;then
     if [ "$state" == "true" ]; then
       # check and download chatai
-      if ! kpackagetool6 -t Plasma/Applet -l 2>/dev/null | grep -q "ChatAI-Plasmoid"; then
+      if ! grep -q "ChatAI-Plasmoid" < <(kpackagetool6 -t Plasma/Applet -l 2>/dev/null); then
         metadataFile="$(mktemp)"
         archiveFile="$(mktemp --suffix=.tar.gz)"
         trap 'rm -f "$metadataFile" "$archiveFile"' EXIT

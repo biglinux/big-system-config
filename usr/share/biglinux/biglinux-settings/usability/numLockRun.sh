@@ -19,8 +19,5 @@ esac
 
 install -d -m 0755 "$conf_dir" || exit $?
 rm -f "$legacy_conf_file" || exit $?
-{
-  printf '[General]\n'
-  printf 'Numlock=%s\n' "$value"
-} > "$conf_file" || exit $?
+printf '[General]\nNumlock=%s\n' "$value" > "$conf_file" || exit $?
 chmod 0644 "$conf_file" || exit $?
