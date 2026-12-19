@@ -14,6 +14,7 @@ from apps_page import AppsPage
 from base_page import PATH_SEPARATOR, normalize_search_text
 from config import _, APP_ID, APP_VERSION, BASE_DIR, ICONS_DIR, ngettext
 from devices_page import DevicesPage
+from disks_page import DisksPage
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 from home_page import HomePage
 from performance_page import PerformancePage
@@ -380,6 +381,12 @@ class BiglinuxSettingsWindow(Adw.ApplicationWindow):
                 "class": PerformancePage,
             },
             {"label": _("Devices"), "icon": "devices-symbolic", "id": "devices", "class": DevicesPage},
+            {
+                "label": _("Disks and partitions"),
+                "icon": "bigmount-symbolic",
+                "id": "disks",
+                "class": DisksPage,
+            },
             {
                 "label": _("Artificial Intelligence"),
                 "icon": "ai-symbolic",

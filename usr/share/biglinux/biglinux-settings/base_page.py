@@ -1071,12 +1071,21 @@ class BaseSettingsPage(Adw.Bin):
             return True
 
         total_visible = 0
-        for child in self._get_all_children(self.content_box):
-            if isinstance(child, Adw.PreferencesGroup):
-                visible = self._filter_group(child, search_text, hide_group_headers)
-                total_visible += visible
+        for group in self._preference_groups(self.content_box):
+            total_visible += self._filter_group(group, search_text, hide_group_headers)
 
         return total_visible > 0
+
+    def _preference_groups(self, widget: Gtk.Widget) -> list[Adw.PreferencesGroup]:
+        """Groups of the page, also those a page keeps in a box of its own
+        (a page that rebuilds its body when its data changes)."""
+        groups = []
+        for child in self._get_all_children(widget):
+            if isinstance(child, Adw.PreferencesGroup):
+                groups.append(child)
+            elif isinstance(child, Gtk.Box):
+                groups.extend(self._preference_groups(child))
+        return groups
 
     def get_matching_rows(
         self, search_text: str
@@ -1086,12 +1095,10 @@ class BaseSettingsPage(Adw.Bin):
             return []
 
         matching = []
-        for child in self._get_all_children(self.content_box):
-            if isinstance(child, Adw.PreferencesGroup):
-                matching.extend(
-                    (row, child)
-                    for row in self._matching_group_rows(child, search_text)
-                )
+        for group in self._preference_groups(self.content_box):
+            matching.extend(
+                (row, group) for row in self._matching_group_rows(group, search_text)
+            )
 
         return matching
 
@@ -1136,8 +1143,12 @@ class BaseSettingsPage(Adw.Bin):
             widget = stack.pop()
             if isinstance(widget, Gtk.Revealer):
                 listbox = self._find_listbox_in_widget(widget)
-                if listbox:
-                    rows.extend(self._get_all_children(listbox))
+                for child in self._get_all_children(listbox) if listbox else []:
+                    # An expander inside an expander: its rows count, not its header
+                    if isinstance(child, Adw.ExpanderRow):
+                        rows.extend(self._expander_child_rows(child))
+                    else:
+                        rows.append(child)
                 continue
             stack.extend(self._get_all_children(widget))
         return [
@@ -1180,9 +1191,12 @@ class BaseSettingsPage(Adw.Bin):
             parent = self._get_wd(row, "parent_switch")
             if parent is not None:
                 row = self._get_wd(parent, "row") or row
+        # Every expander around the row, for one nested in another
         expander = row.get_ancestor(Adw.ExpanderRow) if hasattr(row, "get_ancestor") else None
-        if expander is not None:
+        while expander is not None:
             expander.set_expanded(True)
+            parent = expander.get_parent()
+            expander = parent.get_ancestor(Adw.ExpanderRow) if parent is not None else None
 
         def _focus():
             row.grab_focus()
