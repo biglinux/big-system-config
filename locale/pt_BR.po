@@ -1665,8 +1665,8 @@ msgid ""
 "When off, only the disks with this option turned on in their own row become "
 "available."
 msgstr ""
-"Desligado, só ficam disponíveis os discos com essa opção ligada na própria "
-"linha."
+"Quando desligado, só ficam disponíveis os discos com essa opção ligada na "
+"própria linha."
 
 #: usr/share/biglinux/biglinux-settings/disks_page.py:440
 msgid "automount"
