@@ -68,6 +68,14 @@ class BaseSettingsPage(Adw.Bin):
         """Get a metadata attribute from a widget via centralized dict."""
         return self._widget_data.get(widget, {}).get(key, default)
 
+    def _forget_widget_data(self, ancestor: Gtk.Widget) -> None:
+        """Drop the data of the widgets inside ancestor, before they are removed."""
+        self._widget_data = {
+            widget: data
+            for widget, data in self._widget_data.items()
+            if not widget.is_ancestor(ancestor)
+        }
+
     def _get_switch_handler(self, switch: Gtk.Switch):
         """Return the active state-set handler for a switch (dangerous or normal)."""
         dangerous = self._get_wd(switch, "dangerous_handler")
@@ -1071,12 +1079,21 @@ class BaseSettingsPage(Adw.Bin):
             return True
 
         total_visible = 0
-        for child in self._get_all_children(self.content_box):
-            if isinstance(child, Adw.PreferencesGroup):
-                visible = self._filter_group(child, search_text, hide_group_headers)
-                total_visible += visible
+        for group in self._preference_groups(self.content_box):
+            total_visible += self._filter_group(group, search_text, hide_group_headers)
 
         return total_visible > 0
+
+    def _preference_groups(self, widget: Gtk.Widget) -> list[Adw.PreferencesGroup]:
+        """Groups of the page, also those a page keeps in a box of its own
+        (a page that rebuilds its body when its data changes)."""
+        groups = []
+        for child in self._get_all_children(widget):
+            if isinstance(child, Adw.PreferencesGroup):
+                groups.append(child)
+            elif isinstance(child, Gtk.Box):
+                groups.extend(self._preference_groups(child))
+        return groups
 
     def get_matching_rows(
         self, search_text: str
@@ -1086,12 +1103,10 @@ class BaseSettingsPage(Adw.Bin):
             return []
 
         matching = []
-        for child in self._get_all_children(self.content_box):
-            if isinstance(child, Adw.PreferencesGroup):
-                matching.extend(
-                    (row, child)
-                    for row in self._matching_group_rows(child, search_text)
-                )
+        for group in self._preference_groups(self.content_box):
+            matching.extend(
+                (row, group) for row in self._matching_group_rows(group, search_text)
+            )
 
         return matching
 
@@ -1128,37 +1143,52 @@ class BaseSettingsPage(Adw.Bin):
         parts.extend(self._get_wd(row, "keywords", []))
         return normalize_search_text(" ".join(p for p in parts if p))
 
-    def _expander_child_rows(self, expander: Adw.ExpanderRow) -> list[Gtk.Widget]:
+    def _expander_children(self, expander: Adw.ExpanderRow) -> list[Gtk.Widget]:
         """Rows added to an ExpanderRow (they live in its Revealer's ListBox)."""
-        rows = []
         stack = [expander]
         while stack:
             widget = stack.pop()
             if isinstance(widget, Gtk.Revealer):
                 listbox = self._find_listbox_in_widget(widget)
-                if listbox:
-                    rows.extend(self._get_all_children(listbox))
-                continue
+                return self._get_all_children(listbox) if listbox else []
             stack.extend(self._get_all_children(widget))
-        return [
-            row
-            for row in rows
-            if isinstance(row, Adw.ActionRow)
-            and not self._get_wd(row, "hidden_no_support", False)
-        ]
+        return []
+
+    def _searchable(self, row: Gtk.Widget) -> bool:
+        """A setting row a search may list: not hidden for lack of support."""
+        return isinstance(row, Adw.ActionRow) and not self._get_wd(
+            row, "hidden_no_support", False
+        )
+
+    def _expander_leaf_rows(self, expander: Adw.ExpanderRow) -> list[Gtk.Widget]:
+        """Supported rows of an expander; a nested expander counts by its rows."""
+        rows = []
+        for child in self._expander_children(expander):
+            if isinstance(child, Adw.ExpanderRow):
+                rows.extend(self._expander_leaf_rows(child))
+            elif self._searchable(child):
+                rows.append(child)
+        return rows
 
     def _matching_expander_rows(
         self, expander: Adw.ExpanderRow, search_text: str
     ) -> list[Gtk.Widget]:
-        """Child rows matching the search; all of them if only the header matches."""
-        children = self._expander_child_rows(expander)
+        """Child rows matching the search; all of them if only the header matches.
+
+        A nested expander is matched the same way, so its own header counts.
+        """
         query = normalize_search_text(search_text)
-        matches = [row for row in children if query in self._search_text(row)]
+        matches = []
+        for child in self._expander_children(expander):
+            if isinstance(child, Adw.ExpanderRow):
+                matches.extend(self._matching_expander_rows(child, search_text))
+            elif self._searchable(child) and query in self._search_text(child):
+                matches.append(child)
         if matches:
             return matches
         header = f"{expander.get_title() or ''} {expander.get_subtitle() or ''}"
         if query in normalize_search_text(header):
-            return children
+            return self._expander_leaf_rows(expander)
         return []
 
     # --- navigation helpers (search results, home cards) -------------------
@@ -1180,9 +1210,12 @@ class BaseSettingsPage(Adw.Bin):
             parent = self._get_wd(row, "parent_switch")
             if parent is not None:
                 row = self._get_wd(parent, "row") or row
+        # Every expander around the row, for one nested in another
         expander = row.get_ancestor(Adw.ExpanderRow) if hasattr(row, "get_ancestor") else None
-        if expander is not None:
+        while expander is not None:
             expander.set_expanded(True)
+            parent = expander.get_parent()
+            expander = parent.get_ancestor(Adw.ExpanderRow) if parent is not None else None
 
         def _focus():
             row.grab_focus()

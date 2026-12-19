@@ -8,7 +8,7 @@ class SystemPage(BaseSettingsPage):
         local_ip = self.get_local_ip()
 
         content = self.create_scrolled_content(
-            _("System"), _("Startup, disks and remote access.")
+            _("System"), _("Startup and remote access.")
         )
 
         ## GROUP: Remote access ##
@@ -64,21 +64,4 @@ class SystemPage(BaseSettingsPage):
             # Rebuilds the initramfs of every installed kernel
             keywords=[_("boot"), _("splash")],
             applies_after_restart=True,
-        )
-
-        ## GROUP: Disks ##
-        disks = self.create_group(_("Disks"), None, "system")
-        content.append(disks)
-
-        # bigMount
-        self.create_row(
-            disks,
-            _("Mount internal disks at startup"),
-            _(
-                "Makes the partitions of the internal disks available automatically "
-                "when the computer starts."
-            ),
-            "bigMount",
-            "bigmount-symbolic",
-            keywords=[_("partitions"), _("auto-mount")],
         )

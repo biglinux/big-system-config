@@ -14,6 +14,7 @@ from apps_page import AppsPage
 from base_page import PATH_SEPARATOR, normalize_search_text
 from config import _, APP_ID, APP_VERSION, BASE_DIR, ICONS_DIR, ngettext
 from devices_page import DevicesPage
+from disks_page import DisksPage
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 from home_page import HomePage
 from performance_page import PerformancePage
@@ -67,14 +68,12 @@ def _fold_with_index(text):
     return "".join(folded), index
 
 
-def _highlight_text(text, search_text):
-    """Wrap the matching part with bold Pango markup, escaping existing markup.
+def _highlight_text(plain, search_text):
+    """Pango markup of plain text with the matching part in bold.
 
-    Row titles are stored already escaped (see base_page._plain_markup), so the
-    text is unescaped first. Matching ignores case and accents ("nao" finds
-    "não"), and the bold covers the original characters.
+    Matching ignores case and accents ("nao" finds "não"), and the bold covers
+    the original characters.
     """
-    plain = html.unescape(text)
     query = normalize_search_text(search_text) if search_text else ""
     folded, index = _fold_with_index(plain)
     idx = folded.find(query) if query else -1
@@ -381,6 +380,12 @@ class BiglinuxSettingsWindow(Adw.ApplicationWindow):
             },
             {"label": _("Devices"), "icon": "devices-symbolic", "id": "devices", "class": DevicesPage},
             {
+                "label": _("Disks and partitions"),
+                "icon": "bigmount-symbolic",
+                "id": "disks",
+                "class": DisksPage,
+            },
+            {
                 "label": _("Artificial Intelligence"),
                 "icon": "ai-symbolic",
                 "id": "ai",
@@ -514,9 +519,10 @@ class BiglinuxSettingsWindow(Adw.ApplicationWindow):
         self.page_stack.set_visible_child_name(page_id)
 
         self._reset_page_filters(page_id)
-        if page_id == "home":
-            # Cards show live state: refresh every time Home is shown
-            self.page_instance("home").refresh()
+        page = self.page_instance(page_id)
+        if hasattr(page, "refresh"):
+            # Pages that show live state are read again every time they are shown
+            page.refresh()
             self._synced_pages.add(page_id)
         else:
             self._sync_page_once(page_id)
@@ -586,13 +592,18 @@ class BiglinuxSettingsWindow(Adw.ApplicationWindow):
 
     def _on_search_page_synced(self, page_id):
         self._syncing_pages.discard(page_id)
+        self.refresh_search_results()
+
+    def refresh_search_results(self):
+        """Search again, for a page that replaced the rows the results hold."""
         search_text = self.search_entry.get_text().lower().strip()
         if self.is_searching and len(search_text) >= 2:
             self._show_search_results(search_text)
+        return False
 
     @staticmethod
     def _highlight_text(text, search_text):
-        """Wrap matching substring with bold Pango markup, escaping existing markup."""
+        """Pango markup of plain text with the matching part in bold."""
         return _highlight_text(text, search_text)
 
     def _add_search_result(self, original_row, page_cfg, search_text):
@@ -600,6 +611,10 @@ class BiglinuxSettingsWindow(Adw.ApplicationWindow):
         if not isinstance(original_row, Adw.ActionRow):
             return
         title = original_row.get_title() or ""
+        # Markup rows store escaped titles (base_page._plain_markup); disk rows
+        # store plain text, where "&amp;" is what the label says
+        if original_row.get_use_markup():
+            title = html.unescape(title)
         page = page_cfg.get("instance")
         section = page.row_section(original_row) if page is not None else ""
         path = PATH_SEPARATOR.join(p for p in (page_cfg["label"], section) if p)
@@ -613,7 +628,7 @@ class BiglinuxSettingsWindow(Adw.ApplicationWindow):
         button.add_css_class("flat")
         button.update_property(
             [Gtk.AccessibleProperty.LABEL],
-            [_("Open {} setting").format(html.unescape(title))],
+            [_("Open {} setting").format(title)],
         )
         button.connect(
             "clicked",

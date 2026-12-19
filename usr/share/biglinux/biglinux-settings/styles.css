@@ -111,6 +111,19 @@
     color: @warning_color;
 }
 
+/* libadwaita turns every expander arrow inside an open expander row
+   ("row.expander:checked image.expander-row-arrow"), so a closed expander
+   nested in an open one would point up. It keeps its own state. */
+row.expander:checked row.expander:not(:checked) image.expander-row-arrow {
+    -gtk-icon-transform: rotate(0.5turn);
+    opacity: var(--dim-opacity);
+    color: inherit;
+}
+
+row.expander:checked row.expander:not(:checked) image.expander-row-arrow:dir(rtl) {
+    -gtk-icon-transform: rotate(-0.5turn);
+}
+
 /* Sub-option without icon keeps the visual indentation under its parent */
 .sub-row-indented.sub-row-indented {
     padding-left: 26px;

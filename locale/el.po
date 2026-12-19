@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-settings\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 18:22-0300\n"
-"PO-Revision-Date: 2026-11-21 18:22-0300\n"
+"POT-Creation-Date: 2026-12-19 12:53-0300\n"
+"PO-Revision-Date: 2026-12-19 12:53-0300\n"
 "Last-Translator: BigLinux Community <community@biglinux.com.br>\n"
 "Language-Team: BigLinux Community (el)\n"
 "Language: el\n"
@@ -22,14 +22,15 @@ msgstr ""
 msgid "AMD/Nvidia GPU not found!"
 msgstr "Δεν βρέθηκε GPU AMD/Nvidia!"
 
-#: usr/share/biglinux/biglinux-settings/ai/ollamaUpdateRun.sh:18
+#: usr/share/biglinux/biglinux-settings/ai/ollamaUpdate.sh:13
+#: usr/share/biglinux/biglinux-settings/ai/ollamaUpdateRun.sh:16
 msgid "No Ollama packages are installed. Enable an Ollama variant first."
 msgstr ""
 "Δεν είναι εγκατεστημένα πακέτα Ollama. Ενεργοποιήστε πρώτα μια παραλλαγή του "
 "Ollama."
 
 #: usr/share/biglinux/biglinux-settings/ai_page.py:25
-#: usr/share/biglinux/biglinux-settings/main.py:384
+#: usr/share/biglinux/biglinux-settings/main.py:391
 msgid "Artificial Intelligence"
 msgstr "Τεχνητή νοημοσύνη"
 
@@ -40,7 +41,7 @@ msgstr ""
 "νοημοσύνη σε αυτόν τον υπολογιστή."
 
 #: usr/share/biglinux/biglinux-settings/ai_page.py:29
-#: usr/share/biglinux/biglinux-settings/ai_page.py:303
+#: usr/share/biglinux/biglinux-settings/ai_page.py:309
 msgid "LLM"
 msgstr "LLM"
 
@@ -51,7 +52,7 @@ msgstr "συνομιλία"
 #: usr/share/biglinux/biglinux-settings/ai_page.py:29
 #: usr/share/biglinux/biglinux-settings/ai_page.py:116
 #: usr/share/biglinux/biglinux-settings/ai_page.py:148
-#: usr/share/biglinux/biglinux-settings/ai_page.py:303
+#: usr/share/biglinux/biglinux-settings/ai_page.py:309
 msgid "local AI"
 msgstr "τοπική τεχνητή νοημοσύνη"
 
@@ -98,7 +99,7 @@ msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/ai_page.py:59
 #: usr/share/biglinux/biglinux-settings/ai_page.py:148
-#: usr/share/biglinux/biglinux-settings/ai_page.py:303
+#: usr/share/biglinux/biglinux-settings/ai_page.py:309
 msgid "Ollama"
 msgstr "Ollama"
 
@@ -332,17 +333,17 @@ msgstr ""
 "δοκιμές το Vulkan είχε καλύτερες επιδόσεις από το ROCm. Εγκαθιστά το Ollama· "
 "αν το απενεργοποιήσετε, αφαιρείται."
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:256
 #: usr/share/biglinux/biglinux-settings/ai_page.py:262
+#: usr/share/biglinux/biglinux-settings/ai_page.py:268
 msgid "Package available in the AUR"
 msgstr "Το πακέτο είναι διαθέσιμο στο AUR"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:257
+#: usr/share/biglinux/biglinux-settings/ai_page.py:263
 #, python-brace-format
 msgid "Install {} with a package manager that supports the AUR."
 msgstr "Εγκαταστήστε το {} με έναν διαχειριστή πακέτων που υποστηρίζει το AUR."
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:264
+#: usr/share/biglinux/biglinux-settings/ai_page.py:270
 #, python-brace-format
 msgid ""
 "{} is available from the community-maintained Arch User Repository. Open a "
@@ -353,16 +354,18 @@ msgstr ""
 "επιβεβαιώσετε την εγκατάσταση."
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 66
-#: usr/share/biglinux/biglinux-settings/ai_page.py:268
+#: usr/share/biglinux/biglinux-settings/ai_page.py:274
 #: usr/share/biglinux/biglinux-settings/base_page.py:108
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1002
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1049
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:269
+#: usr/share/biglinux/biglinux-settings/ai_page.py:275
 msgid "Open terminal"
 msgstr "Άνοιγμα τερματικού"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:284
+#: usr/share/biglinux/biglinux-settings/ai_page.py:290
 #, python-brace-format
 msgid "Could not open a terminal to install {}."
 msgstr "Δεν ήταν δυνατό να ανοίξει τερματικό για την εγκατάσταση του {}."
@@ -375,7 +378,7 @@ msgstr "Δεν ήταν δυνατό να ανοίξει τερματικό γι
 # line: 95
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/ai_page.py,
 # line: 113
-#: usr/share/biglinux/biglinux-settings/ai_page.py:302
+#: usr/share/biglinux/biglinux-settings/ai_page.py:308
 msgid ""
 "Ollama server is running.\n"
 "Address: http://localhost:11434"
@@ -391,11 +394,11 @@ msgstr ""
 # line: 99
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/ai_page.py,
 # line: 117
-#: usr/share/biglinux/biglinux-settings/ai_page.py:307
+#: usr/share/biglinux/biglinux-settings/ai_page.py:313
 msgid "Share Ollama"
 msgstr "Μοιραστείτε το Ollama"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:308
+#: usr/share/biglinux/biglinux-settings/ai_page.py:314
 msgid "Lets other computers on the local network use this Ollama server."
 msgstr ""
 "Επιτρέπει σε άλλους υπολογιστές του τοπικού δικτύου να χρησιμοποιούν αυτόν "
@@ -409,7 +412,7 @@ msgstr ""
 # line: 104
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/ai_page.py,
 # line: 122
-#: usr/share/biglinux/biglinux-settings/ai_page.py:312
+#: usr/share/biglinux/biglinux-settings/ai_page.py:318
 #, python-brace-format
 msgid ""
 "Ollama server is running.\n"
@@ -419,7 +422,7 @@ msgstr ""
 "Διεύθυνση: http://{}:11434"
 
 #: usr/share/biglinux/biglinux-settings/apps_page.py:11
-#: usr/share/biglinux/biglinux-settings/main.py:390
+#: usr/share/biglinux/biglinux-settings/main.py:397
 msgid "Apps & Services"
 msgstr "Εφαρμογές και υπηρεσίες"
 
@@ -831,6 +834,7 @@ msgstr "Το σενάριο δεν βρέθηκε: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 48
 #: usr/share/biglinux/biglinux-settings/base_page.py:82
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1116
 msgid "Close"
 msgstr "Κλείσιμο"
 
@@ -861,54 +865,54 @@ msgstr "{}: εκτέλεση ενέργειας"
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 626
 # File: usr/share/biglinux/biglinux-settings/devices_page.py, line: 136
 #: usr/share/biglinux/biglinux-settings/base_page.py:349
-#: usr/share/biglinux/biglinux-settings/base_page.py:1006
+#: usr/share/biglinux/biglinux-settings/base_page.py:1011
 #: usr/share/biglinux/biglinux-settings/devices_page.py:158
 msgid "Applying…"
 msgstr "Εφαρμογή…"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 289
-#: usr/share/biglinux/biglinux-settings/base_page.py:366
+#: usr/share/biglinux/biglinux-settings/base_page.py:368
 #, python-brace-format
 msgid "Action script {} failed: {}"
 msgstr "Το σενάριο ενέργειας {} απέτυχε: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 297
-#: usr/share/biglinux/biglinux-settings/base_page.py:372
+#: usr/share/biglinux/biglinux-settings/base_page.py:374
 #, python-brace-format
 msgid "Error running action script {}: {}"
 msgstr "Σφάλμα κατά την εκτέλεση του σεναρίου ενέργειας {}: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 307
-#: usr/share/biglinux/biglinux-settings/base_page.py:383
+#: usr/share/biglinux/biglinux-settings/base_page.py:385
 msgid "Action completed successfully"
 msgstr "Η ενέργεια ολοκληρώθηκε με επιτυχία"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 310
-#: usr/share/biglinux/biglinux-settings/base_page.py:386
+#: usr/share/biglinux/biglinux-settings/base_page.py:391
 #, python-brace-format
 msgid "Action failed: {}"
 msgstr "Η ενέργεια απέτυχε: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 215
-#: usr/share/biglinux/biglinux-settings/base_page.py:420
+#: usr/share/biglinux/biglinux-settings/base_page.py:425
 msgid "Recommended"
 msgstr "Συνιστώμενο"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 238
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 326
-#: usr/share/biglinux/biglinux-settings/base_page.py:443
-#: usr/share/biglinux/biglinux-settings/base_page.py:528
+#: usr/share/biglinux/biglinux-settings/base_page.py:448
+#: usr/share/biglinux/biglinux-settings/base_page.py:533
 #, python-brace-format
 msgid "{}: additional information"
 msgstr "{}: επιπλέον πληροφορίες"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 251
-#: usr/share/biglinux/biglinux-settings/base_page.py:456
+#: usr/share/biglinux/biglinux-settings/base_page.py:461
 msgid "Learn more"
 msgstr "Μάθετε περισσότερα"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 257
-#: usr/share/biglinux/biglinux-settings/base_page.py:462
+#: usr/share/biglinux/biglinux-settings/base_page.py:467
 #, python-brace-format
 msgid "{}: learn more"
 msgstr "{}: μάθε περισσότερα"
@@ -919,7 +923,7 @@ msgstr "{}: μάθε περισσότερα"
 # settings/system_usability_page.py, line: 206
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 165
-#: usr/share/biglinux/biglinux-settings/base_page.py:566
+#: usr/share/biglinux/biglinux-settings/base_page.py:571
 msgid "Unavailable: script not found."
 msgstr "Μη διαθέσιμο: το σενάριο δεν βρέθηκε."
 
@@ -929,7 +933,7 @@ msgstr "Μη διαθέσιμο: το σενάριο δεν βρέθηκε."
 # settings/system_usability_page.py, line: 218
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 177
-#: usr/share/biglinux/biglinux-settings/base_page.py:582
+#: usr/share/biglinux/biglinux-settings/base_page.py:587
 msgid "Enabled"
 msgstr "Ενεργοποιημένο"
 
@@ -939,7 +943,7 @@ msgstr "Ενεργοποιημένο"
 # settings/system_usability_page.py, line: 220
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 179
-#: usr/share/biglinux/biglinux-settings/base_page.py:584
+#: usr/share/biglinux/biglinux-settings/base_page.py:589
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
@@ -949,7 +953,7 @@ msgstr "Απενεργοποιημένο"
 # settings/system_usability_page.py, line: 223
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 182
-#: usr/share/biglinux/biglinux-settings/base_page.py:590
+#: usr/share/biglinux/biglinux-settings/base_page.py:595
 msgid ""
 "Enabled by system configuration (e.g., Real-Time Kernel) and cannot be "
 "changed here."
@@ -958,7 +962,7 @@ msgstr ""
 "Χρόνου) και δεν μπορεί να αλλάξει εδώ."
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 516
-#: usr/share/biglinux/biglinux-settings/base_page.py:594
+#: usr/share/biglinux/biglinux-settings/base_page.py:599
 msgid "Unavailable in this desktop environment."
 msgstr "Μη διαθέσιμο σε αυτό το περιβάλλον επιφάνειας εργασίας."
 
@@ -968,13 +972,13 @@ msgstr "Μη διαθέσιμο σε αυτό το περιβάλλον επιφ
 # settings/system_usability_page.py, line: 225
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 184
-#: usr/share/biglinux/biglinux-settings/base_page.py:596
+#: usr/share/biglinux/biglinux-settings/base_page.py:601
 msgid "Unavailable: script returned invalid output."
 msgstr "Μη διαθέσιμο: το σενάριο επέστρεψε μη έγκυρη έξοδο."
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/base_page.py,
 # line: 261
-#: usr/share/biglinux/biglinux-settings/base_page.py:598
+#: usr/share/biglinux/biglinux-settings/base_page.py:603
 #, python-brace-format
 msgid "output from script {}: {}"
 msgstr "έξοδος από το σενάριο {}: {}"
@@ -985,13 +989,13 @@ msgstr "έξοδος από το σενάριο {}: {}"
 # settings/system_usability_page.py, line: 229
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 188
-#: usr/share/biglinux/biglinux-settings/base_page.py:604
+#: usr/share/biglinux/biglinux-settings/base_page.py:609
 msgid "Unavailable: script returned an error."
 msgstr "Μη διαθέσιμο: το σενάριο επέστρεψε σφάλμα."
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 184
-#: usr/share/biglinux/biglinux-settings/base_page.py:605
+#: usr/share/biglinux/biglinux-settings/base_page.py:610
 #, python-brace-format
 msgid "Error checking state: {}"
 msgstr "Σφάλμα ελέγχου κατάστασης: {}"
@@ -1002,7 +1006,7 @@ msgstr "Σφάλμα ελέγχου κατάστασης: {}"
 # settings/system_usability_page.py, line: 233
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 192
-#: usr/share/biglinux/biglinux-settings/base_page.py:608
+#: usr/share/biglinux/biglinux-settings/base_page.py:613
 msgid "Unavailable: failed to run script."
 msgstr "Μη διαθέσιμο: απέτυχε να εκτελέσει το σενάριο."
 
@@ -1010,101 +1014,102 @@ msgstr "Μη διαθέσιμο: απέτυχε να εκτελέσει το σ�
 # 193
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 220
-#: usr/share/biglinux/biglinux-settings/base_page.py:609
-#: usr/share/biglinux/biglinux-settings/base_page.py:630
+#: usr/share/biglinux/biglinux-settings/base_page.py:614
+#: usr/share/biglinux/biglinux-settings/base_page.py:635
 #, python-brace-format
 msgid "Error running script {}: {}"
 msgstr "Σφάλμα κατά την εκτέλεση του σεναρίου {}: {}"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 211
-#: usr/share/biglinux/biglinux-settings/base_page.py:638
+#: usr/share/biglinux/biglinux-settings/base_page.py:643
 #, python-brace-format
 msgid "Script output: {}"
 msgstr "{}"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 209
-#: usr/share/biglinux/biglinux-settings/base_page.py:646
+#: usr/share/biglinux/biglinux-settings/base_page.py:651
 msgid "State changed successfully"
 msgstr "Η κατάσταση άλλαξε με επιτυχία"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 215
-#: usr/share/biglinux/biglinux-settings/base_page.py:655
+#: usr/share/biglinux/biglinux-settings/base_page.py:660
 #, python-brace-format
 msgid "Script failed with exit code: {}"
 msgstr "Το σενάριο απέτυχε με κωδικό εξόδου: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 620
-#: usr/share/biglinux/biglinux-settings/base_page.py:688
+#: usr/share/biglinux/biglinux-settings/base_page.py:693
 #, python-brace-format
 msgid "{} sub-option available"
 msgid_plural "{} sub-options available"
 msgstr[0] "Διατίθεται {} υποεπιλογή"
 msgstr[1] "Διατίθενται {} υποεπιλογές"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:814
+#: usr/share/biglinux/biglinux-settings/base_page.py:819
+#: usr/share/biglinux/biglinux-settings/disks_page.py:253
 msgid "Try again"
 msgstr "Δοκιμάστε ξανά"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:819
+#: usr/share/biglinux/biglinux-settings/base_page.py:824
 #, python-brace-format
 msgid "{}: try again"
 msgstr "{}: δοκιμάστε ξανά"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:824
+#: usr/share/biglinux/biglinux-settings/base_page.py:829
 msgid "Could not check this setting."
 msgstr "Δεν ήταν δυνατός ο έλεγχος αυτής της ρύθμισης."
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 570
-#: usr/share/biglinux/biglinux-settings/base_page.py:926
+#: usr/share/biglinux/biglinux-settings/base_page.py:931
 msgid "off"
 msgstr "απενεργοποιημένο"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 570
-#: usr/share/biglinux/biglinux-settings/base_page.py:926
+#: usr/share/biglinux/biglinux-settings/base_page.py:931
 msgid "on"
 msgstr "ενεργό"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 574
-#: usr/share/biglinux/biglinux-settings/base_page.py:931
+#: usr/share/biglinux/biglinux-settings/base_page.py:936
 #, python-brace-format
 msgid "Changing {} to {}…"
 msgstr "Αλλαγή {} σε {}…"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 576
-#: usr/share/biglinux/biglinux-settings/base_page.py:934
+#: usr/share/biglinux/biglinux-settings/base_page.py:939
 msgid "Undo"
 msgstr "Αναίρεση"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 600
-#: usr/share/biglinux/biglinux-settings/base_page.py:965
+#: usr/share/biglinux/biglinux-settings/base_page.py:970
 msgid "Undo: reverted toggle"
 msgstr "Αναίρεση: αναστραμμένο εναλλασσόμενο"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 244
-#: usr/share/biglinux/biglinux-settings/base_page.py:996
+#: usr/share/biglinux/biglinux-settings/base_page.py:1001
 #, python-brace-format
 msgid "Changing {} to {}"
 msgstr "Αλλαγή {} σε {}"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 271
-#: usr/share/biglinux/biglinux-settings/base_page.py:1032
+#: usr/share/biglinux/biglinux-settings/base_page.py:1037
 #, python-brace-format
 msgid "ERROR: Failed to change {} to {}"
 msgstr "ΣΦΑΛΜΑ: Αποτυχία αλλαγής {} σε {}"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 274
-#: usr/share/biglinux/biglinux-settings/base_page.py:1037
+#: usr/share/biglinux/biglinux-settings/base_page.py:1042
 #, python-brace-format
 msgid "Failed to change setting: {}"
 msgstr "Αποτυχία αλλαγής ρύθμισης: {}"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:1053
+#: usr/share/biglinux/biglinux-settings/base_page.py:1058
 msgid "Saved. It will take effect after the next restart."
 msgstr "Αποθηκεύτηκε. Θα τεθεί σε ισχύ μετά την επόμενη επανεκκίνηση."
 
@@ -1115,7 +1120,7 @@ msgstr "Αποθηκεύτηκε. Θα τεθεί σε ισχύ μετά την 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 116
 #: usr/share/biglinux/biglinux-settings/devices_page.py:30
-#: usr/share/biglinux/biglinux-settings/main.py:382
+#: usr/share/biglinux/biglinux-settings/main.py:383
 msgid "Devices"
 msgstr "Συσκευές"
 
@@ -1263,6 +1268,1064 @@ msgstr "αποσυνδεδεμένος"
 msgid "Failed to change network device: {}"
 msgstr "Αποτυχία αλλαγής συσκευής δικτύου: {}"
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py:155
+msgid ""
+"Saving asks for the password of your account, the same one you use to log in "
+"to the computer."
+msgstr ""
+"Για την αποθήκευση ζητείται ο κωδικός πρόσβασης του λογαριασμού σας, ο ίδιος "
+"που χρησιμοποιείτε για να συνδεθείτε στον υπολογιστή."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:159
+msgid ""
+"Saving asks for the password of an administrator account of this computer."
+msgstr ""
+"Για την αποθήκευση ζητείται ο κωδικός πρόσβασης ενός λογαριασμού διαχειριστή "
+"αυτού του υπολογιστή."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:172
+msgid "Unnamed disk"
+msgstr "Δίσκος χωρίς όνομα"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:183
+#, python-brace-format
+msgid "{name} — {size} on {model}"
+msgstr "{name} — {size} σε {model}"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:187
+#, python-brace-format
+msgid "{name} — {size}"
+msgstr "{name} — {size}"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:217
+msgid "“.” and “..” cannot be folder names."
+msgstr "Τα «.» και «..» δεν μπορούν να είναι ονόματα φακέλων."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:219
+msgid "The folder name cannot contain “/”."
+msgstr "Το όνομα του φακέλου δεν μπορεί να περιέχει «/»."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:221
+msgid "The folder name cannot contain “#”."
+msgstr "Το όνομα του φακέλου δεν μπορεί να περιέχει «#»."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:223
+msgid "The folder name cannot contain “\\”."
+msgstr "Το όνομα του φακέλου δεν μπορεί να περιέχει «\\»."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:225
+msgid "The folder name cannot begin or end with a space."
+msgstr "Το όνομα του φακέλου δεν μπορεί να αρχίζει ή να τελειώνει με κενό."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:227
+msgid "This name is used by the system. Choose another one."
+msgstr "Αυτό το όνομα χρησιμοποιείται από το σύστημα. Επιλέξτε άλλο όνομα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:230
+msgid "The name has invisible characters that are not accepted. Type it again."
+msgstr ""
+"Το όνομα έχει αόρατους χαρακτήρες που δεν γίνονται δεκτοί. Πληκτρολογήστε το "
+"ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:233
+msgid "This name is too long. Use a shorter one."
+msgstr "Αυτό το όνομα είναι πολύ μεγάλο. Χρησιμοποιήστε ένα μικρότερο."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:283
+#, python-brace-format
+msgid "“{}” already uses this folder name. Choose another one."
+msgstr ""
+"Αυτό το όνομα φακέλου χρησιμοποιείται ήδη από «{}». Επιλέξτε άλλο όνομα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:292
+#, python-brace-format
+msgid "No fixed name: the folder follows the disk's name ({})."
+msgstr "Χωρίς σταθερό όνομα: ο φάκελος ακολουθεί το όνομα του δίσκου ({})."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:294
+msgid "No fixed name: the folder follows the disk's name."
+msgstr "Χωρίς σταθερό όνομα: ο φάκελος ακολουθεί το όνομα του δίσκου."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:298
+#, python-brace-format
+msgid "Fixed folder: {}"
+msgstr "Σταθερός φάκελος: {}"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:305
+#, python-brace-format
+msgid ""
+"Fixed folder: {folder}. Today it belongs to “{disk}”, which gets another "
+"folder after restarting."
+msgstr ""
+"Σταθερός φάκελος: {folder}. Αυτή τη στιγμή ανήκει στον δίσκο «{disk}», ο "
+"οποίος θα πάρει άλλον φάκελο μετά την επανεκκίνηση."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:309
+#, python-brace-format
+msgid ""
+"“{disk}” already uses {folder}. If you save this name, this disk gets a "
+"different folder after restarting. Choose another name."
+msgstr ""
+"Ο φάκελος {folder} χρησιμοποιείται ήδη από «{disk}». Αν αποθηκεύσετε αυτό το "
+"όνομα, αυτός ο δίσκος θα πάρει διαφορετικό φάκελο μετά την επανεκκίνηση. "
+"Επιλέξτε άλλο όνομα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:335
+msgid "Nothing yet"
+msgstr "Τίποτα ακόμη"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:341
+#, python-brace-format
+msgid "{names} and {n} more"
+msgid_plural "{names} and {n} more"
+msgstr[0] "{names} και {n} ακόμη"
+msgstr[1] "{names} και {n} ακόμη"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:435
+#: usr/share/biglinux/biglinux-settings/disks_model.py:463
+msgid "Nothing changed: the password was not given."
+msgstr "Τίποτα δεν άλλαξε: δεν δόθηκε ο κωδικός πρόσβασης."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:437
+msgid "This value was not accepted. Nothing changed."
+msgstr "Αυτή η τιμή δεν έγινε δεκτή. Τίποτα δεν άλλαξε."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:440
+msgid "Try again."
+msgstr "Δοκιμάστε ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:447
+msgid ""
+"If it keeps happening, copy the technical details and show them to whoever "
+"looks after the computer, or ask for help on the BigLinux forum."
+msgstr ""
+"Αν συνεχίσει να συμβαίνει, αντιγράψτε τις τεχνικές λεπτομέρειες και δείξτε "
+"τις σε όποιον φροντίζει τον υπολογιστή ή ζητήστε βοήθεια στο φόρουμ του "
+"BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:459
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1102
+#, python-brace-format
+msgid "Saving to “{}” is still blocked"
+msgstr "Η αποθήκευση στον δίσκο «{}» εξακολουθεί να είναι αποκλεισμένη"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:466
+msgid ""
+"This disk is no longer in the folder it was given when the computer started. "
+"Nothing was changed. Restart the computer and try again."
+msgstr ""
+"Αυτός ο δίσκος δεν βρίσκεται πια στον φάκελο που πήρε όταν ξεκίνησε ο "
+"υπολογιστής. Τίποτα δεν άλλαξε. Κάντε επανεκκίνηση του υπολογιστή και "
+"δοκιμάστε ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:471
+msgid ""
+"Something is using this disk. Nothing was changed. Close what is using it, "
+"such as Steam, a game or a file window open on it, and try again."
+msgstr ""
+"Κάτι χρησιμοποιεί αυτόν τον δίσκο. Τίποτα δεν άλλαξε. Κλείστε ό,τι τον "
+"χρησιμοποιεί, όπως το Steam, ένα παιχνίδι ή ένα παράθυρο αρχείων που είναι "
+"ανοιχτό σε αυτόν, και δοκιμάστε ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:477
+msgid ""
+"Windows was not shut down completely, so only Windows can release this disk. "
+"Nothing was changed."
+msgstr ""
+"Τα Windows δεν τερματίστηκαν πλήρως, οπότε μόνο τα Windows μπορούν να "
+"ελευθερώσουν αυτόν τον δίσκο. Τίποτα δεν άλλαξε."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:486
+msgid "The repair was made, but the disk is not available now"
+msgstr "Η επιδιόρθωση έγινε, αλλά ο δίσκος δεν είναι διαθέσιμος τώρα"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:487
+msgid "Restart the computer for it to become available again."
+msgstr "Κάντε επανεκκίνηση του υπολογιστή για να γίνει ξανά διαθέσιμος."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:493
+msgid ""
+"The repair did not finish. The safest way now is to check the disk in "
+"Windows."
+msgstr ""
+"Η επιδιόρθωση δεν ολοκληρώθηκε. Ο ασφαλέστερος τρόπος τώρα είναι να ελέγξετε "
+"τον δίσκο στα Windows."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:501
+msgid ""
+"The disk could not be examined. Nothing was changed. Try again in a moment."
+msgstr ""
+"Δεν ήταν δυνατή η εξέταση του δίσκου. Τίποτα δεν άλλαξε. Δοκιμάστε ξανά σε "
+"λίγο."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:509
+msgid "The disk is not available now"
+msgstr "Ο δίσκος δεν είναι διαθέσιμος τώρα"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:511
+msgid ""
+"The repair was not made, and the disk did not come back. Restart the "
+"computer for it to become available again."
+msgstr ""
+"Η επιδιόρθωση δεν έγινε και ο δίσκος δεν επανήλθε. Κάντε επανεκκίνηση του "
+"υπολογιστή για να γίνει ξανά διαθέσιμος."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:519
+msgid ""
+"A system program needed for this is missing. Nothing was changed. Update the "
+"system and try again."
+msgstr ""
+"Λείπει ένα πρόγραμμα του συστήματος που χρειάζεται γι' αυτό. Τίποτα δεν "
+"άλλαξε. Ενημερώστε το σύστημα και δοκιμάστε ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:527
+msgid "The repair could not start."
+msgstr "Δεν ήταν δυνατή η έναρξη της επιδιόρθωσης."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:536
+msgid ""
+"Now: start Windows and shut it down while holding the Shift key as you click "
+"Shut down. Then start the computer in BigLinux."
+msgstr ""
+"Τώρα: ξεκινήστε τα Windows και τερματίστε τα κρατώντας πατημένο το πλήκτρο "
+"Shift ενώ κάνετε κλικ στον Τερματισμό λειτουργίας. Έπειτα ξεκινήστε τον "
+"υπολογιστή στο BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:547
+msgid "Did not become available the last time the computer started."
+msgstr "Δεν έγινε διαθέσιμος την τελευταία φορά που ξεκίνησε ο υπολογιστής."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:549
+#, python-brace-format
+msgid "Protected against changes, in the folder {}."
+msgstr "Προστατευμένος από αλλαγές, στον φάκελο {}."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:553
+msgid "View only: Windows was not shut down completely."
+msgstr "Μόνο για προβολή: τα Windows δεν τερματίστηκαν πλήρως."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:556
+msgid "View only: the disk needs to be checked."
+msgstr "Μόνο για προβολή: ο δίσκος πρέπει να ελεγχθεί."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:558
+msgid ""
+"View only: Windows was not shut down completely, or the computer lost power."
+msgstr ""
+"Μόνο για προβολή: τα Windows δεν τερματίστηκαν πλήρως ή ο υπολογιστής έμεινε "
+"χωρίς ρεύμα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:561
+msgid "View only: the disk has errors that need to be checked."
+msgstr "Μόνο για προβολή: ο δίσκος έχει σφάλματα που πρέπει να ελεγχθούν."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:563
+msgid "View only: the system could not open this disk for saving."
+msgstr ""
+"Μόνο για προβολή: το σύστημα δεν μπόρεσε να ανοίξει αυτόν τον δίσκο για "
+"αποθήκευση."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:565
+#, python-brace-format
+msgid "Available in the folder {}."
+msgstr "Διαθέσιμος στον φάκελο {}."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:567
+msgid "Does not become available when the computer starts."
+msgstr "Δεν γίνεται διαθέσιμος όταν ξεκινά ο υπολογιστής."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:569
+msgid ""
+"Not available now. It becomes available the next time the computer starts."
+msgstr ""
+"Δεν είναι διαθέσιμος τώρα. Θα γίνει διαθέσιμος την επόμενη φορά που θα "
+"ξεκινήσει ο υπολογιστής."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:579
+msgid "Not connected now. Its options are kept for when it comes back."
+msgstr ""
+"Δεν είναι συνδεδεμένος τώρα. Οι επιλογές του διατηρούνται για όταν συνδεθεί "
+"ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:581
+#, python-brace-format
+msgid "Identifier: {}."
+msgstr "Αναγνωριστικό: {}."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:592
+msgid "After restarting: not available."
+msgstr "Μετά την επανεκκίνηση: δεν θα είναι διαθέσιμος."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:595
+#, python-brace-format
+msgid "After restarting: folder {}."
+msgstr "Μετά την επανεκκίνηση: φάκελος {}."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:597
+msgid "After restarting: protected against changes."
+msgstr "Μετά την επανεκκίνηση: προστατευμένος από αλλαγές."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:599
+msgid "After restarting: it accepts changes again."
+msgstr "Μετά την επανεκκίνηση: θα δέχεται ξανά αλλαγές."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:628
+msgid ""
+"Your files are still on the disk and can be opened; only saving is blocked."
+msgstr ""
+"Τα αρχεία σας βρίσκονται ακόμη στον δίσκο και μπορούν να ανοιχτούν· μόνο η "
+"αποθήκευση είναι αποκλεισμένη."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:630
+msgid "How to save files to this disk again"
+msgstr "Πώς να αποθηκεύετε ξανά αρχεία σε αυτόν τον δίσκο"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:635
+msgid ""
+"If you use Windows, check the disk there: right-click the disk, then "
+"Properties, Tools, Check. If there are important files on it without a copy, "
+"copy them to another disk first."
+msgstr ""
+"Αν χρησιμοποιείτε Windows, ελέγξτε εκεί τον δίσκο: κάντε δεξί κλικ στον "
+"δίσκο και επιλέξτε Ιδιότητες, Εργαλεία, Έλεγχος. Αν υπάρχουν σε αυτόν "
+"σημαντικά αρχεία χωρίς αντίγραφο, αντιγράψτε τα πρώτα σε άλλον δίσκο."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:643
+msgid "What to do"
+msgstr "Τι να κάνετε"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:645
+msgid ""
+"Restart the computer to try again. If it still does not appear, copy the "
+"details and show them to whoever looks after the computer, or ask for help "
+"on the BigLinux forum."
+msgstr ""
+"Κάντε επανεκκίνηση του υπολογιστή για να δοκιμάσετε ξανά. Αν εξακολουθεί να "
+"μην εμφανίζεται, αντιγράψτε τις λεπτομέρειες και δείξτε τις σε όποιον "
+"φροντίζει τον υπολογιστή ή ζητήστε βοήθεια στο φόρουμ του BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:659
+msgid ""
+"Your files are still on the disk and can be opened; only saving is blocked. "
+"It is not a defect: Windows does this to start faster."
+msgstr ""
+"Τα αρχεία σας βρίσκονται ακόμη στον δίσκο και μπορούν να ανοιχτούν· μόνο η "
+"αποθήκευση είναι αποκλεισμένη. Δεν είναι βλάβη: τα Windows το κάνουν για να "
+"ξεκινούν πιο γρήγορα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:664
+msgid ""
+"To keep it from happening again: in Windows, open Control Panel, Power "
+"Options, “Choose what the power buttons do”, and untick “Turn on fast "
+"startup”."
+msgstr ""
+"Για να μην ξανασυμβεί: στα Windows ανοίξτε τον Πίνακα Ελέγχου, μετά τις "
+"Επιλογές παροχής ενέργειας, επιλέξτε «Επιλογή της λειτουργίας των κουμπιών "
+"λειτουργίας» και καταργήστε την επιλογή «Ενεργοποίηση γρήγορης εκκίνησης»."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:675
+msgid ""
+"If you use Windows: start it and let it check the disk. It usually offers "
+"this by itself; if not, right-click the disk, then Properties, Tools, Check."
+msgstr ""
+"Αν χρησιμοποιείτε Windows: ξεκινήστε τα και αφήστε τα να ελέγξουν τον δίσκο. "
+"Συνήθως το προτείνουν μόνα τους· αλλιώς κάντε δεξί κλικ στον δίσκο και "
+"επιλέξτε Ιδιότητες, Εργαλεία, Έλεγχος."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:681
+msgid ""
+"If you use Windows: start it and shut it down while holding the Shift key as "
+"you click Shut down. Then start the computer in BigLinux."
+msgstr ""
+"Αν χρησιμοποιείτε Windows: ξεκινήστε τα και τερματίστε τα κρατώντας πατημένο "
+"το πλήκτρο Shift ενώ κάνετε κλικ στον Τερματισμό λειτουργίας. Έπειτα "
+"ξεκινήστε τον υπολογιστή στο BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:688
+msgid ""
+"Restart the computer. If it stays like this, the disk may be write-protected "
+"or damaged: copy the details and show them to whoever looks after the "
+"computer, or ask for help on the BigLinux forum."
+msgstr ""
+"Κάντε επανεκκίνηση του υπολογιστή. Αν παραμένει έτσι, ο δίσκος μπορεί να "
+"είναι προστατευμένος από εγγραφή ή να έχει βλάβη: αντιγράψτε τις "
+"λεπτομέρειες και δείξτε τις σε όποιον φροντίζει τον υπολογιστή ή ζητήστε "
+"βοήθεια στο φόρουμ του BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:700
+msgid "System disk: BigLinux is installed here."
+msgstr "Δίσκος συστήματος: εδώ είναι εγκατεστημένο το BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:703
+msgid ""
+"Set up in the system file /etc/fstab, which looks after it instead of this "
+"page."
+msgstr ""
+"Ρυθμισμένος στο αρχείο συστήματος /etc/fstab, το οποίο τον φροντίζει αντί "
+"γι' αυτή τη σελίδα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:706
+msgid ""
+"External or USB disk: it becomes available when you plug it in and open it."
+msgstr ""
+"Εξωτερικός δίσκος ή δίσκος USB: γίνεται διαθέσιμος όταν τον συνδέσετε και "
+"τον ανοίξετε."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:709
+msgid ""
+"Reserved for the system (startup, recovery or another operating system). "
+"Hidden on purpose."
+msgstr ""
+"Δεσμευμένη για το σύστημα (εκκίνηση, ανάκτηση ή άλλο λειτουργικό σύστημα). "
+"Είναι κρυφή σκόπιμα."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:714
+msgid ""
+"The system has not finished recognizing it. Open this page again in a "
+"moment; if it stays like this, restart the computer."
+msgstr ""
+"Το σύστημα δεν έχει ολοκληρώσει ακόμη την αναγνώρισή της. Ανοίξτε ξανά αυτή "
+"τη σελίδα σε λίγο· αν παραμένει έτσι, κάντε επανεκκίνηση του υπολογιστή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:65
+msgid "Every account"
+msgstr "Όλοι οι λογαριασμοί"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:66
+msgid "Only the owner account; the others just view"
+msgstr "Μόνο ο λογαριασμός-κάτοχος· οι υπόλοιποι μόνο βλέπουν"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:67
+msgid "Only the owner account; the others have no access"
+msgstr "Μόνο ο λογαριασμός-κάτοχος· οι υπόλοιποι δεν έχουν πρόσβαση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:75
+msgid "Linux kernel"
+msgstr "Πυρήνας Linux"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:83
+msgid ""
+"Linux kernel driver: faster, with limits. A disk that needs to be checked "
+"stays view only. Files one account creates are view only for the other "
+"accounts. Deleting or renaming a file with ? * < > or \" in its name makes "
+"the whole disk view only."
+msgstr ""
+"Πρόγραμμα οδήγησης του πυρήνα Linux: ταχύτερο, με περιορισμούς. Ένας δίσκος "
+"που πρέπει να ελεγχθεί παραμένει μόνο για προβολή. Τα αρχεία που δημιουργεί "
+"ένας λογαριασμός είναι μόνο για προβολή για τους άλλους λογαριασμούς. Η "
+"διαγραφή ή η μετονομασία ενός αρχείου που έχει στο όνομά του ? * < > ή \" "
+"κάνει ολόκληρο τον δίσκο μόνο για προβολή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:90
+msgid ""
+"ntfs-3g: like lowntfs-3g, but it cannot treat upper and lower case as the "
+"same."
+msgstr ""
+"ntfs-3g: όπως το lowntfs-3g, αλλά δεν μπορεί να αντιμετωπίζει τα κεφαλαία "
+"και τα πεζά γράμματα ως ίδια."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:93
+msgid ""
+"lowntfs-3g: recommended, the one BigLinux has always used. It saves even to "
+"a disk that needs to be checked and shares new files with every account."
+msgstr ""
+"lowntfs-3g: συνιστάται, αυτό που χρησιμοποιεί πάντα το BigLinux. Αποθηκεύει "
+"ακόμη και σε δίσκο που πρέπει να ελεγχθεί και μοιράζεται τα νέα αρχεία με "
+"όλους τους λογαριασμούς."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:126
+#: usr/share/biglinux/biglinux-settings/main.py:385
+msgid "Disks and partitions"
+msgstr "Δίσκοι και κατατμήσεις"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:128
+msgid ""
+"The disks inside this computer that become available by themselves when it "
+"starts. Nothing here deletes your files or formats disks. Option changes "
+"apply after the computer restarts."
+msgstr ""
+"Οι δίσκοι μέσα σε αυτόν τον υπολογιστή που γίνονται διαθέσιμοι μόνοι τους "
+"όταν ξεκινά. Τίποτα εδώ δεν διαγράφει τα αρχεία σας ούτε διαμορφώνει "
+"δίσκους. Οι αλλαγές στις επιλογές ισχύουν μετά την επανεκκίνηση του "
+"υπολογιστή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:144
+msgid "Changes saved"
+msgstr "Οι αλλαγές αποθηκεύτηκαν"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:145
+msgid "Restart the computer to apply them. It can be now or later."
+msgstr ""
+"Κάντε επανεκκίνηση του υπολογιστή για να εφαρμοστούν. Μπορεί να γίνει τώρα ή "
+"αργότερα."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:149
+msgid "Restart…"
+msgstr "Επανεκκίνηση…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:174
+msgid "A system component is missing"
+msgstr "Λείπει ένα στοιχείο του συστήματος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:176
+msgid ""
+"The program that makes the disks available at startup (Big-Mount) is not "
+"installed. Install the big-mount package and open this page again."
+msgstr ""
+"Το πρόγραμμα που κάνει τους δίσκους διαθέσιμους κατά την εκκίνηση (Big-"
+"Mount) δεν είναι εγκατεστημένο. Εγκαταστήστε το πακέτο big-mount και ανοίξτε "
+"ξανά αυτή τη σελίδα."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:210
+msgid "This page needs a system update"
+msgstr "Αυτή η σελίδα χρειάζεται ενημέρωση του συστήματος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:211
+msgid "Update the system and open this page again."
+msgstr "Ενημερώστε το σύστημα και ανοίξτε ξανά αυτή τη σελίδα."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:216
+msgid "Could not read the disks"
+msgstr "Δεν ήταν δυνατή η ανάγνωση των δίσκων"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:217
+msgid "Nothing was changed. Try again."
+msgstr "Τίποτα δεν άλλαξε. Δοκιμάστε ξανά."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:240
+msgid "Reading the disks…"
+msgstr "Ανάγνωση των δίσκων…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:265
+#: usr/share/biglinux/biglinux-settings/disks_page.py:753
+msgid "Technical details"
+msgstr "Τεχνικές λεπτομέρειες"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:270
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:278
+msgid "Details copied"
+msgstr "Οι λεπτομέρειες αντιγράφηκαν"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:302
+#, python-brace-format
+msgid ""
+"{} disk with a warning. Open the row with the warning sign to see what to do."
+msgid_plural ""
+"{} disks with a warning. Open the rows with the warning sign to see what to "
+"do."
+msgstr[0] ""
+"{} δίσκος με προειδοποίηση. Ανοίξτε τη γραμμή με το σήμα προειδοποίησης για "
+"να δείτε τι να κάνετε."
+msgstr[1] ""
+"{} δίσκοι με προειδοποίηση. Ανοίξτε τις γραμμές με το σήμα προειδοποίησης "
+"για να δείτε τι να κάνετε."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:308
+msgid "If you change nothing here, everything keeps working as it is."
+msgstr "Αν δεν αλλάξετε τίποτα εδώ, όλα συνεχίζουν να λειτουργούν όπως είναι."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:310
+msgid "Disks of this computer"
+msgstr "Δίσκοι αυτού του υπολογιστή"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:319
+msgid "This computer has no other internal disk to make available"
+msgstr ""
+"Αυτός ο υπολογιστής δεν έχει άλλον εσωτερικό δίσκο που να μπορεί να γίνει "
+"διαθέσιμος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:328
+msgid "Others"
+msgstr "Άλλα"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:331
+msgid "Partitions the system looks after by itself"
+msgstr "Κατατμήσεις που φροντίζει μόνο του το σύστημα"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:333
+#, python-brace-format
+msgid "{} partition. There is nothing to adjust here."
+msgid_plural "{} partitions. There is nothing to adjust here."
+msgstr[0] "{} κατάτμηση. Δεν υπάρχει τίποτα να ρυθμίσετε εδώ."
+msgstr[1] "{} κατατμήσεις. Δεν υπάρχει τίποτα να ρυθμίσετε εδώ."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:340
+#: usr/share/biglinux/biglinux-settings/disks_page.py:525
+msgid "partition"
+msgstr "κατάτμηση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:353
+msgid "Disks that are not connected"
+msgstr "Δίσκοι που δεν είναι συνδεδεμένοι"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:355
+msgid ""
+"Options kept for disks that are not in this computer now. Removing the "
+"options does not touch the files on the disk."
+msgstr ""
+"Επιλογές που διατηρούνται για δίσκους που δεν βρίσκονται τώρα σε αυτόν τον "
+"υπολογιστή. Η αφαίρεση των επιλογών δεν επηρεάζει τα αρχεία του δίσκου."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:366
+msgid "Remove options"
+msgstr "Αφαίρεση επιλογών"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:369
+#, python-brace-format
+msgid "Remove the saved options of {}"
+msgstr "Αφαίρεση των αποθηκευμένων επιλογών του δίσκου {}"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:404
+msgid "The disks are not becoming available at startup"
+msgstr "Οι δίσκοι δεν γίνονται διαθέσιμοι κατά την εκκίνηση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:406
+msgid ""
+"This was turned off for the whole computer. Until it is turned on again, no "
+"disk in the list below becomes available by itself."
+msgstr ""
+"Αυτό απενεργοποιήθηκε για ολόκληρο τον υπολογιστή. Μέχρι να ενεργοποιηθεί "
+"ξανά, κανένας δίσκος της παρακάτω λίστας δεν γίνεται διαθέσιμος μόνος του."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:413
+msgid "Turn On"
+msgstr "Ενεργοποίηση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:426
+#: usr/share/biglinux/biglinux-settings/disks_page.py:449
+msgid "General options"
+msgstr "Γενικές επιλογές"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:427
+msgid "They apply to every disk that has no choice of its own."
+msgstr "Ισχύουν για κάθε δίσκο που δεν έχει δική του επιλογή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:432
+msgid "Make the disks available when the computer starts"
+msgstr "Να γίνονται οι δίσκοι διαθέσιμοι όταν ξεκινά ο υπολογιστής"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:434
+msgid ""
+"When off, only the disks with this option turned on in their own row become "
+"available."
+msgstr ""
+"Όταν είναι απενεργοποιημένο, διαθέσιμοι γίνονται μόνο οι δίσκοι που έχουν "
+"αυτή την επιλογή ενεργοποιημένη στη δική τους γραμμή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:440
+msgid "automount"
+msgstr "αυτόματη προσάρτηση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:440
+#: usr/share/biglinux/biglinux-settings/disks_page.py:597
+msgid "mount"
+msgstr "προσάρτηση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:444
+msgid "Advanced options"
+msgstr "Σύνθετες επιλογές"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:445
+msgid "Accounts, NTFS driver and other technical options"
+msgstr "Λογαριασμοί, πρόγραμμα οδήγησης NTFS και άλλες τεχνικές επιλογές"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:453
+#: usr/share/biglinux/biglinux-settings/disks_page.py:675
+msgid "Who can change the files"
+msgstr "Ποιος μπορεί να αλλάζει τα αρχεία"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:455
+msgid ""
+"Applies to disks in a Windows format (NTFS, exFAT and FAT). Disks in a Linux "
+"format keep their own permissions."
+msgstr ""
+"Ισχύει για δίσκους σε μορφή Windows (NTFS, exFAT και FAT). Οι δίσκοι σε "
+"μορφή Linux διατηρούν τα δικά τους δικαιώματα."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:463
+#: usr/share/biglinux/biglinux-settings/disks_page.py:687
+#: usr/share/biglinux/biglinux-settings/disks_page.py:712
+msgid "permissions"
+msgstr "δικαιώματα"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:463
+msgid "shared"
+msgstr "κοινόχρηστο"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:465
+#: usr/share/biglinux/biglinux-settings/disks_page.py:694
+msgid "Account that owns the files"
+msgstr "Λογαριασμός που κατέχει τα αρχεία"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:467
+msgid ""
+"On disks in a Windows format, every file appears as belonging to this "
+"account."
+msgstr ""
+"Στους δίσκους σε μορφή Windows, κάθε αρχείο εμφανίζεται ότι ανήκει σε αυτόν "
+"τον λογαριασμό."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:474
+#: usr/share/biglinux/biglinux-settings/disks_page.py:701
+msgid "owner"
+msgstr "κάτοχος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:474
+msgid "user"
+msgstr "χρήστης"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:476
+#: usr/share/biglinux/biglinux-settings/disks_page.py:722
+msgid "driver"
+msgstr "πρόγραμμα οδήγησης"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:483
+msgid ""
+"Leave it off. Needed only to use another Linux system stored on these disks "
+"(chroot or container). When on, a program stored there can act as "
+"administrator of this computer."
+msgstr ""
+"Αφήστε το απενεργοποιημένο. Χρειάζεται μόνο για να χρησιμοποιήσετε άλλο "
+"σύστημα Linux που είναι αποθηκευμένο σε αυτούς τους δίσκους (chroot ή "
+"κοντέινερ). Όταν είναι ενεργοποιημένο, ένα πρόγραμμα που είναι αποθηκευμένο "
+"εκεί μπορεί να λειτουργήσει ως διαχειριστής αυτού του υπολογιστή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:507
+msgid "Needs attention"
+msgstr "Χρειάζεται προσοχή"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:512
+msgid "Protected against changes"
+msgstr "Προστατευμένος από αλλαγές"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:524
+#: usr/share/biglinux/biglinux-settings/performance_page.py:106
+msgid "disk"
+msgstr "δίσκος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:540
+msgid "Copy details"
+msgstr "Αντιγραφή λεπτομερειών"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:544
+#: usr/share/biglinux/biglinux-settings/disks_page.py:557
+msgid "repair"
+msgstr "επιδιόρθωση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:549
+msgid "No longer use Windows on this computer?"
+msgstr "Δεν χρησιμοποιείτε πια τα Windows σε αυτόν τον υπολογιστή;"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:551
+msgid "BigLinux can make a basic repair so the disk accepts files again."
+msgstr ""
+"Το BigLinux μπορεί να κάνει μια βασική επιδιόρθωση ώστε ο δίσκος να δέχεται "
+"ξανά αρχεία."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:554
+msgid "Allow saving again…"
+msgstr "Να επιτραπεί ξανά η αποθήκευση…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:560
+msgid "Folder"
+msgstr "Φάκελος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:563
+msgid "Open"
+msgstr "Άνοιγμα"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:566
+#, python-brace-format
+msgid "Open the folder of {}"
+msgstr "Άνοιγμα του φακέλου του δίσκου {}"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:570
+#: usr/share/biglinux/biglinux-settings/disks_page.py:821
+msgid "folder"
+msgstr "φάκελος"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:577
+#, python-brace-format
+msgid "Same options as {}"
+msgstr "Ίδιες επιλογές με αυτές του δίσκου {}"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:579
+msgid ""
+"These disks have the same internal identifier, usually because one is an "
+"exact copy (clone) of the other. Every change made here applies to all of "
+"them."
+msgstr ""
+"Αυτοί οι δίσκοι έχουν το ίδιο εσωτερικό αναγνωριστικό, συνήθως επειδή ο ένας "
+"είναι ακριβές αντίγραφο (κλώνος) του άλλου. Κάθε αλλαγή που γίνεται εδώ "
+"ισχύει για όλους."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:589
+msgid "Make available when the computer starts"
+msgstr "Να γίνεται διαθέσιμος όταν ξεκινά ο υπολογιστής"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:591
+msgid ""
+"When off, the disk does not appear at startup, and programs that use its "
+"folder (such as Steam) do not find it."
+msgstr ""
+"Όταν είναι απενεργοποιημένο, ο δίσκος δεν εμφανίζεται κατά την εκκίνηση και "
+"τα προγράμματα που χρησιμοποιούν τον φάκελό του (όπως το Steam) δεν τον "
+"βρίσκουν."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:601
+msgid "Protect against changes (read-only)"
+msgstr "Προστασία από αλλαγές (μόνο για ανάγνωση)"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:603
+msgid ""
+"BigLinux only reads this disk: nothing on it can be saved, changed or "
+"deleted. Useful to protect Windows."
+msgstr ""
+"Το BigLinux διαβάζει μόνο αυτόν τον δίσκο: τίποτα σε αυτόν δεν μπορεί να "
+"αποθηκευτεί, να αλλάξει ή να διαγραφεί. Χρήσιμο για την προστασία των "
+"Windows."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:609
+msgid "protect"
+msgstr "προστασία"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:609
+msgid "read-only"
+msgstr "μόνο για ανάγνωση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:616
+msgid "Contains"
+msgstr "Περιέχει"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:649
+msgid "More options"
+msgstr "Περισσότερες επιλογές"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:651
+msgid "Folder name, accounts and compatibility with Windows"
+msgstr "Όνομα φακέλου, λογαριασμοί και συμβατότητα με τα Windows"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:653
+msgid "Folder name and technical options"
+msgstr "Όνομα φακέλου και τεχνικές επιλογές"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:667
+#: usr/share/biglinux/biglinux-settings/disks_page.py:691
+#: usr/share/biglinux/biglinux-settings/disks_page.py:720
+#, python-brace-format
+msgid "General ({})"
+msgstr "Γενική επιλογή ({})"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:677
+msgid ""
+"This disk is protected, so no one changes files. This option still decides "
+"who can see them."
+msgstr ""
+"Αυτός ο δίσκος είναι προστατευμένος, οπότε κανείς δεν αλλάζει αρχεία. Αυτή η "
+"επιλογή εξακολουθεί να καθορίζει ποιος μπορεί να τα βλέπει."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:706
+msgid "Accounts and permissions"
+msgstr "Λογαριασμοί και δικαιώματα"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:708
+#, python-brace-format
+msgid ""
+"This disk uses a Linux format ({}), which keeps the owner and permissions of "
+"each file."
+msgstr ""
+"Αυτός ο δίσκος χρησιμοποιεί μορφή Linux ({}), η οποία διατηρεί τον κάτοχο "
+"και τα δικαιώματα κάθε αρχείου."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:725
+msgid "Treat upper and lower case as the same"
+msgstr "Αντιμετώπιση κεφαλαίων και πεζών γραμμάτων ως ίδιων"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:727
+msgid ""
+"As on Windows: “Save.dat” and “save.dat” are the same file. Turn it on if a "
+"Windows game does not find files that are on the disk. With this on, a file "
+"cannot be renamed by changing only upper and lower case."
+msgstr ""
+"Όπως στα Windows: τα «Save.dat» και «save.dat» είναι το ίδιο αρχείο. "
+"Ενεργοποιήστε το αν ένα παιχνίδι των Windows δεν βρίσκει αρχεία που υπάρχουν "
+"στον δίσκο. Όταν είναι ενεργοποιημένο, ένα αρχείο δεν μπορεί να μετονομαστεί "
+"αλλάζοντας μόνο τα κεφαλαία και τα πεζά γράμματα."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:735
+msgid "Not available with the ntfs-3g driver."
+msgstr "Δεν είναι διαθέσιμο με το πρόγραμμα οδήγησης ntfs-3g."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:737
+msgid "case"
+msgstr "κεφαλαία"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:744
+msgid ""
+"Leave it off. Needed only to use another Linux system stored on this disk "
+"(chroot or container). When on, a program stored there can act as "
+"administrator of this computer."
+msgstr ""
+"Αφήστε το απενεργοποιημένο. Χρειάζεται μόνο για να χρησιμοποιήσετε άλλο "
+"σύστημα Linux που είναι αποθηκευμένο σε αυτόν τον δίσκο (chroot ή "
+"κοντέινερ). Όταν είναι ενεργοποιημένο, ένα πρόγραμμα που είναι αποθηκευμένο "
+"εκεί μπορεί να λειτουργήσει ως διαχειριστής αυτού του υπολογιστή."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:760
+msgid "Restore the original options of this disk…"
+msgstr "Επαναφορά των αρχικών επιλογών αυτού του δίσκου…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:771
+msgid "Fixed folder name"
+msgstr "Σταθερό όνομα φακέλου"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:778
+msgid ""
+"With a fixed name, the folder stays the same even if the disk is renamed. "
+"Fixing the current folder changes nothing now. If you type a different name, "
+"the folder changes after restarting, and programs that use it (such as a "
+"Steam library) stop finding it until you point them to the new one."
+msgstr ""
+"Με σταθερό όνομα, ο φάκελος παραμένει ο ίδιος ακόμη και αν ο δίσκος "
+"μετονομαστεί. Ο ορισμός του τρέχοντος φακέλου ως σταθερού δεν αλλάζει τίποτα "
+"τώρα. Αν πληκτρολογήσετε άλλο όνομα, ο φάκελος αλλάζει μετά την επανεκκίνηση "
+"και τα προγράμματα που τον χρησιμοποιούν (όπως μια βιβλιοθήκη του Steam) "
+"παύουν να τον βρίσκουν μέχρι να τους υποδείξετε τον νέο."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:787
+msgid "Fix the current folder"
+msgstr "Ορισμός του τρέχοντος φακέλου ως σταθερού"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:790
+#, python-brace-format
+msgid "Fix the current folder of {}"
+msgstr "Ορισμός του τρέχοντος φακέλου του δίσκου {} ως σταθερού"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:836
+msgid "The last account that logged in"
+msgstr "Ο τελευταίος λογαριασμός που συνδέθηκε"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:845
+#, python-brace-format
+msgid "{} (your account)"
+msgstr "{} (ο λογαριασμός σας)"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:886
+msgid "NTFS driver"
+msgstr "Πρόγραμμα οδήγησης NTFS"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:897
+msgid "Allow programs with special privileges (setuid)"
+msgstr "Να επιτρέπονται προγράμματα με ειδικά προνόμια (setuid)"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:925
+msgid "Could not open the folder"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του φακέλου"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:951
+msgid "The change was not saved"
+msgstr "Η αλλαγή δεν αποθηκεύτηκε"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:957
+msgid "Could not restart"
+msgstr "Δεν ήταν δυνατή η επανεκκίνηση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:987
+msgid ""
+"The choices made for this disk on this page are removed, and it follows the "
+"general options again. No file is changed."
+msgstr ""
+"Οι επιλογές που έγιναν για αυτόν τον δίσκο σε αυτή τη σελίδα αφαιρούνται και "
+"ο δίσκος ακολουθεί ξανά τις γενικές επιλογές. Κανένα αρχείο δεν αλλάζει."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:993
+#, python-brace-format
+msgid ""
+"Its folder goes back to following the disk's name after restarting. Programs "
+"that use the current folder ({}), such as a Steam library, will need to be "
+"pointed to the new one."
+msgstr ""
+"Ο φάκελός του θα ακολουθεί ξανά το όνομα του δίσκου μετά την επανεκκίνηση. "
+"Στα προγράμματα που χρησιμοποιούν τον τρέχοντα φάκελο ({}), όπως μια "
+"βιβλιοθήκη του Steam, θα πρέπει να υποδείξετε τον νέο."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1000
+#, python-brace-format
+msgid "Restore the original options of “{}”?"
+msgstr "Επαναφορά των αρχικών επιλογών του δίσκου «{}»;"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1003
+msgid "Restore"
+msgstr "Επαναφορά"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1019
+msgid ""
+"If you still use Windows on this computer, the safest way is to cancel and "
+"let Windows check the disk."
+msgstr ""
+"Αν χρησιμοποιείτε ακόμη Windows σε αυτόν τον υπολογιστή, ο ασφαλέστερος "
+"τρόπος είναι να ακυρώσετε και να αφήσετε τα Windows να ελέγξουν τον δίσκο."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1023
+msgid ""
+"Are there important files on this disk with no other copy? Cancel and copy "
+"them to another disk or USB stick first. While the disk is view only, it can "
+"be copied."
+msgstr ""
+"Υπάρχουν σημαντικά αρχεία σε αυτόν τον δίσκο χωρίς άλλο αντίγραφο; Ακυρώστε "
+"και αντιγράψτε τα πρώτα σε άλλον δίσκο ή σε στικάκι USB. Όσο ο δίσκος είναι "
+"μόνο για προβολή, μπορείτε να αντιγράψετε τα αρχεία του."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1028
+msgid ""
+"This repair fixes basic errors and removes the block that keeps the disk "
+"view only. It does not delete files, but it changes the internal "
+"organization of the disk: if the disk has a more serious problem, the repair "
+"may not solve it or may make it worse. Windows will also skip the automatic "
+"check it would make of this disk the next time it started."
+msgstr ""
+"Αυτή η επιδιόρθωση διορθώνει βασικά σφάλματα και αφαιρεί τον αποκλεισμό που "
+"κρατά τον δίσκο μόνο για προβολή. Δεν διαγράφει αρχεία, αλλά αλλάζει την "
+"εσωτερική οργάνωση του δίσκου: αν ο δίσκος έχει πιο σοβαρό πρόβλημα, η "
+"επιδιόρθωση μπορεί να μην το λύσει ή να χειροτερέψει την κατάσταση. Επίσης, "
+"τα Windows θα παραλείψουν τον αυτόματο έλεγχο που θα έκαναν σε αυτόν τον "
+"δίσκο την επόμενη φορά που θα ξεκινήσουν."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1035
+msgid ""
+"First close whatever is using this disk, such as Steam, a game or a file "
+"window open on it. If something is still using it, nothing is changed and "
+"this page tells you."
+msgstr ""
+"Πρώτα κλείστε ό,τι χρησιμοποιεί αυτόν τον δίσκο, όπως το Steam, ένα παιχνίδι "
+"ή ένα παράθυρο αρχείων που είναι ανοιχτό σε αυτόν. Αν κάτι τον χρησιμοποιεί "
+"ακόμη, τίποτα δεν αλλάζει και αυτή η σελίδα σας ενημερώνει."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1044
+#, python-brace-format
+msgid "Allow saving to “{}” again?"
+msgstr "Να επιτραπεί ξανά η αποθήκευση στον δίσκο «{}»;"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1050
+msgid "Allow Saving"
+msgstr "Να επιτραπεί η αποθήκευση"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1099
+#, python-brace-format
+msgid "You can save to “{}” again."
+msgstr "Μπορείτε ξανά να αποθηκεύετε στον δίσκο «{}»."
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1104
+msgid ""
+"The repair ran, but the disk is still view only. The safest way now is to "
+"check the disk in Windows."
+msgstr ""
+"Η επιδιόρθωση έγινε, αλλά ο δίσκος εξακολουθεί να είναι μόνο για προβολή. Ο "
+"ασφαλέστερος τρόπος τώρα είναι να ελέγξετε τον δίσκο στα Windows."
+
 #: usr/share/biglinux/biglinux-settings/home_page.py:53
 msgid "On"
 msgstr "Ενεργό"
@@ -1295,7 +2358,7 @@ msgstr "Ανενεργό"
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/usability/gamemode_dialog.py, line: 204
 #: usr/share/biglinux/biglinux-settings/home_page.py:62
-#: usr/share/biglinux/biglinux-settings/main.py:377
+#: usr/share/biglinux/biglinux-settings/main.py:378
 #: usr/share/biglinux/biglinux-settings/performance_page.py:9
 msgid "Performance"
 msgstr "Απόδοση"
@@ -1392,84 +2455,84 @@ msgstr "Έλεγχος…"
 # 49
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 120
-#: usr/share/biglinux/biglinux-settings/main.py:49
+#: usr/share/biglinux/biglinux-settings/main.py:50
 msgid "BigLinux Settings"
 msgstr "Ρυθμίσεις BigLinux"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 49
-#: usr/share/biglinux/biglinux-settings/main.py:125
+#: usr/share/biglinux/biglinux-settings/main.py:126
 msgid "BigLinux Community"
 msgstr "Κοινότητα BigLinux"
 
-#: usr/share/biglinux/biglinux-settings/main.py:261
+#: usr/share/biglinux/biglinux-settings/main.py:262
 msgid "Search settings…"
 msgstr "Αναζήτηση ρυθμίσεων…"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 185
-#: usr/share/biglinux/biglinux-settings/main.py:267
+#: usr/share/biglinux/biglinux-settings/main.py:268
 msgid "Search settings"
 msgstr "Ρυθμίσεις αναζήτησης"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 192
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 195
-#: usr/share/biglinux/biglinux-settings/main.py:274
-#: usr/share/biglinux/biglinux-settings/main.py:277
+#: usr/share/biglinux/biglinux-settings/main.py:275
+#: usr/share/biglinux/biglinux-settings/main.py:278
 msgid "Toggle navigation sidebar"
 msgstr "Εναλλαγή πλοήγησης πλαϊνής μπάρας"
 
-#: usr/share/biglinux/biglinux-settings/main.py:284
-#: usr/share/biglinux/biglinux-settings/main.py:286
+#: usr/share/biglinux/biglinux-settings/main.py:285
+#: usr/share/biglinux/biglinux-settings/main.py:287
 msgid "Back to search results"
 msgstr "Επιστροφή στα αποτελέσματα αναζήτησης"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 202
-#: usr/share/biglinux/biglinux-settings/main.py:294
+#: usr/share/biglinux/biglinux-settings/main.py:295
 msgid "About"
 msgstr "Σχετικά"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 206
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 209
-#: usr/share/biglinux/biglinux-settings/main.py:298
-#: usr/share/biglinux/biglinux-settings/main.py:301
+#: usr/share/biglinux/biglinux-settings/main.py:299
+#: usr/share/biglinux/biglinux-settings/main.py:302
 msgid "Main Menu"
 msgstr "Κύριο Μενού"
 
-#: usr/share/biglinux/biglinux-settings/main.py:332
+#: usr/share/biglinux/biglinux-settings/main.py:333
 msgid "No results"
 msgstr "Κανένα αποτέλεσμα"
 
-#: usr/share/biglinux/biglinux-settings/main.py:334
+#: usr/share/biglinux/biglinux-settings/main.py:335
 msgid "Try other words, like “don't sleep”, “remote access” or “battery”."
 msgstr ""
 "Δοκιμάστε άλλες λέξεις, όπως «να μην κοιμάται», «απομακρυσμένη πρόσβαση» ή "
 "«μπαταρία»."
 
-#: usr/share/biglinux/biglinux-settings/main.py:362
+#: usr/share/biglinux/biglinux-settings/main.py:363
 msgid "Home"
 msgstr "Αρχική"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 108
-#: usr/share/biglinux/biglinux-settings/main.py:363
+#: usr/share/biglinux/biglinux-settings/main.py:364
 #: usr/share/biglinux/biglinux-settings/system_page.py:11
 msgid "System"
 msgstr "Σύστημα"
 
-#: usr/share/biglinux/biglinux-settings/main.py:365
+#: usr/share/biglinux/biglinux-settings/main.py:366
 #: usr/share/biglinux/biglinux-settings/usability_page.py:9
 msgid "Appearance & Usage"
 msgstr "Εμφάνιση και χρήση"
 
-#: usr/share/biglinux/biglinux-settings/main.py:371
+#: usr/share/biglinux/biglinux-settings/main.py:372
 #: usr/share/biglinux/biglinux-settings/sleep_page.py:63
 msgid "Power & Suspend"
 msgstr "Ενέργεια και αναστολή"
 
-#: usr/share/biglinux/biglinux-settings/main.py:442
+#: usr/share/biglinux/biglinux-settings/main.py:449
 msgid "More features"
 msgstr "Περισσότερες λειτουργίες"
 
-#: usr/share/biglinux/biglinux-settings/main.py:584
+#: usr/share/biglinux/biglinux-settings/main.py:591
 #, python-brace-format
 msgid "{} result"
 msgid_plural "{} results"
@@ -1477,18 +2540,18 @@ msgstr[0] "{} αποτέλεσμα"
 msgstr[1] "{} αποτελέσματα"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 441
-#: usr/share/biglinux/biglinux-settings/main.py:611
+#: usr/share/biglinux/biglinux-settings/main.py:618
 msgid "Open setting"
 msgstr "Άνοιγμα ρύθμισης"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 446
-#: usr/share/biglinux/biglinux-settings/main.py:616
+#: usr/share/biglinux/biglinux-settings/main.py:623
 #, python-brace-format
 msgid "Open {} setting"
 msgstr "Άνοιγμα ρύθμισης {}"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 469
-#: usr/share/biglinux/biglinux-settings/main.py:711
+#: usr/share/biglinux/biglinux-settings/main.py:718
 msgid "Dismiss"
 msgstr "Απόρριψη"
 
@@ -1673,10 +2736,6 @@ msgstr ""
 #: usr/share/biglinux/biglinux-settings/performance_page.py:106
 msgid "SMART"
 msgstr "SMART"
-
-#: usr/share/biglinux/biglinux-settings/performance_page.py:106
-msgid "disk"
-msgstr "δίσκος"
 
 #: usr/share/biglinux/biglinux-settings/performance_page.py:106
 msgid "smartd"
@@ -2066,8 +3125,8 @@ msgid "extensions"
 msgstr "επεκτάσεις"
 
 #: usr/share/biglinux/biglinux-settings/system_page.py:11
-msgid "Startup, disks and remote access."
-msgstr "Εκκίνηση, δίσκοι και απομακρυσμένη πρόσβαση."
+msgid "Startup and remote access."
+msgstr "Εκκίνηση και απομακρυσμένη πρόσβαση."
 
 #: usr/share/biglinux/biglinux-settings/system_page.py:21
 msgid "Remote terminal access (SSH)"
@@ -2150,30 +3209,6 @@ msgstr ""
 #: usr/share/biglinux/biglinux-settings/system_page.py:65
 msgid "splash"
 msgstr "splash"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:70
-msgid "Disks"
-msgstr "Δίσκοι"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:76
-msgid "Mount internal disks at startup"
-msgstr "Προσάρτηση εσωτερικών δίσκων κατά την εκκίνηση"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:78
-msgid ""
-"Makes the partitions of the internal disks available automatically when the "
-"computer starts."
-msgstr ""
-"Κάνει αυτόματα διαθέσιμα τα διαμερίσματα των εσωτερικών δίσκων όταν ξεκινά ο "
-"υπολογιστής."
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:83
-msgid "auto-mount"
-msgstr "αυτόματη προσάρτηση"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:83
-msgid "partitions"
-msgstr "διαμερίσματα"
 
 #: usr/share/biglinux/biglinux-settings/usability_page.py:9
 msgid "Windows, keyboard and recent files."
@@ -2293,6 +3328,28 @@ msgstr "απόρρητο"
 #: usr/share/biglinux/biglinux-settings/usability_page.py:79
 msgid "recent"
 msgstr "πρόσφατα"
+
+#~ msgid "Startup, disks and remote access."
+#~ msgstr "Εκκίνηση, δίσκοι και απομακρυσμένη πρόσβαση."
+
+#~ msgid "Disks"
+#~ msgstr "Δίσκοι"
+
+#~ msgid "Mount internal disks at startup"
+#~ msgstr "Προσάρτηση εσωτερικών δίσκων κατά την εκκίνηση"
+
+#~ msgid ""
+#~ "Makes the partitions of the internal disks available automatically when "
+#~ "the computer starts."
+#~ msgstr ""
+#~ "Κάνει αυτόματα διαθέσιμα τα διαμερίσματα των εσωτερικών δίσκων όταν "
+#~ "ξεκινά ο υπολογιστής."
+
+#~ msgid "auto-mount"
+#~ msgstr "αυτόματη προσάρτηση"
+
+#~ msgid "partitions"
+#~ msgstr "διαμερίσματα"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 294
 #, python-brace-format

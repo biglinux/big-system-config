@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-settings\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 18:22-0300\n"
-"PO-Revision-Date: 2026-11-21 18:22-0300\n"
+"POT-Creation-Date: 2026-12-19 12:53-0300\n"
+"PO-Revision-Date: 2026-12-19 12:53-0300\n"
 "Last-Translator: BigLinux Community <community@biglinux.com.br>\n"
 "Language-Team: BigLinux Community (ja)\n"
 "Language: ja\n"
@@ -22,14 +22,15 @@ msgstr ""
 msgid "AMD/Nvidia GPU not found!"
 msgstr "AMD/Nvidia GPU が見つかりません!"
 
-#: usr/share/biglinux/biglinux-settings/ai/ollamaUpdateRun.sh:18
+#: usr/share/biglinux/biglinux-settings/ai/ollamaUpdate.sh:13
+#: usr/share/biglinux/biglinux-settings/ai/ollamaUpdateRun.sh:16
 msgid "No Ollama packages are installed. Enable an Ollama variant first."
 msgstr ""
 "Ollama パッケージがインストールされていません。先に Ollama のバリアントを有効"
 "にしてください。"
 
 #: usr/share/biglinux/biglinux-settings/ai_page.py:25
-#: usr/share/biglinux/biglinux-settings/main.py:384
+#: usr/share/biglinux/biglinux-settings/main.py:391
 msgid "Artificial Intelligence"
 msgstr "人工知能"
 
@@ -40,7 +41,7 @@ msgstr ""
 "したりできます。"
 
 #: usr/share/biglinux/biglinux-settings/ai_page.py:29
-#: usr/share/biglinux/biglinux-settings/ai_page.py:303
+#: usr/share/biglinux/biglinux-settings/ai_page.py:309
 msgid "LLM"
 msgstr "LLM"
 
@@ -51,7 +52,7 @@ msgstr "チャット"
 #: usr/share/biglinux/biglinux-settings/ai_page.py:29
 #: usr/share/biglinux/biglinux-settings/ai_page.py:116
 #: usr/share/biglinux/biglinux-settings/ai_page.py:148
-#: usr/share/biglinux/biglinux-settings/ai_page.py:303
+#: usr/share/biglinux/biglinux-settings/ai_page.py:309
 msgid "local AI"
 msgstr "ローカルAI"
 
@@ -97,7 +98,7 @@ msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/ai_page.py:59
 #: usr/share/biglinux/biglinux-settings/ai_page.py:148
-#: usr/share/biglinux/biglinux-settings/ai_page.py:303
+#: usr/share/biglinux/biglinux-settings/ai_page.py:309
 msgid "Ollama"
 msgstr "Ollama"
 
@@ -328,17 +329,17 @@ msgstr ""
 "Vulkan は ROCm より高い性能を示しました。Ollama をインストールします。オフに"
 "すると削除されます。"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:256
 #: usr/share/biglinux/biglinux-settings/ai_page.py:262
+#: usr/share/biglinux/biglinux-settings/ai_page.py:268
 msgid "Package available in the AUR"
 msgstr "AUR で利用できるパッケージ"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:257
+#: usr/share/biglinux/biglinux-settings/ai_page.py:263
 #, python-brace-format
 msgid "Install {} with a package manager that supports the AUR."
 msgstr "AUR に対応したパッケージマネージャーで {} をインストールしてください。"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:264
+#: usr/share/biglinux/biglinux-settings/ai_page.py:270
 #, python-brace-format
 msgid ""
 "{} is available from the community-maintained Arch User Repository. Open a "
@@ -348,16 +349,18 @@ msgstr ""
 "を開いてインストール内容を確認し、承認してください。"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 66
-#: usr/share/biglinux/biglinux-settings/ai_page.py:268
+#: usr/share/biglinux/biglinux-settings/ai_page.py:274
 #: usr/share/biglinux/biglinux-settings/base_page.py:108
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1002
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1049
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:269
+#: usr/share/biglinux/biglinux-settings/ai_page.py:275
 msgid "Open terminal"
 msgstr "端末を開く"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:284
+#: usr/share/biglinux/biglinux-settings/ai_page.py:290
 #, python-brace-format
 msgid "Could not open a terminal to install {}."
 msgstr "{} をインストールするための端末を開けませんでした。"
@@ -370,7 +373,7 @@ msgstr "{} をインストールするための端末を開けませんでした
 # line: 95
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/ai_page.py,
 # line: 113
-#: usr/share/biglinux/biglinux-settings/ai_page.py:302
+#: usr/share/biglinux/biglinux-settings/ai_page.py:308
 msgid ""
 "Ollama server is running.\n"
 "Address: http://localhost:11434"
@@ -386,11 +389,11 @@ msgstr ""
 # line: 99
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/ai_page.py,
 # line: 117
-#: usr/share/biglinux/biglinux-settings/ai_page.py:307
+#: usr/share/biglinux/biglinux-settings/ai_page.py:313
 msgid "Share Ollama"
 msgstr "Ollamaを共有する"
 
-#: usr/share/biglinux/biglinux-settings/ai_page.py:308
+#: usr/share/biglinux/biglinux-settings/ai_page.py:314
 msgid "Lets other computers on the local network use this Ollama server."
 msgstr ""
 "ローカルネットワーク上の他のコンピューターが、この Ollama サーバーを使えるよ"
@@ -404,7 +407,7 @@ msgstr ""
 # line: 104
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/ai_page.py,
 # line: 122
-#: usr/share/biglinux/biglinux-settings/ai_page.py:312
+#: usr/share/biglinux/biglinux-settings/ai_page.py:318
 #, python-brace-format
 msgid ""
 "Ollama server is running.\n"
@@ -414,7 +417,7 @@ msgstr ""
 "アドレス: http://{}:11434"
 
 #: usr/share/biglinux/biglinux-settings/apps_page.py:11
-#: usr/share/biglinux/biglinux-settings/main.py:390
+#: usr/share/biglinux/biglinux-settings/main.py:397
 msgid "Apps & Services"
 msgstr "アプリとサービス"
 
@@ -825,6 +828,7 @@ msgstr "スクリプトが見つかりません: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 48
 #: usr/share/biglinux/biglinux-settings/base_page.py:82
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1116
 msgid "Close"
 msgstr "閉じる"
 
@@ -855,54 +859,54 @@ msgstr "{}: アクションを実行"
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 626
 # File: usr/share/biglinux/biglinux-settings/devices_page.py, line: 136
 #: usr/share/biglinux/biglinux-settings/base_page.py:349
-#: usr/share/biglinux/biglinux-settings/base_page.py:1006
+#: usr/share/biglinux/biglinux-settings/base_page.py:1011
 #: usr/share/biglinux/biglinux-settings/devices_page.py:158
 msgid "Applying…"
 msgstr "適用中…"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 289
-#: usr/share/biglinux/biglinux-settings/base_page.py:366
+#: usr/share/biglinux/biglinux-settings/base_page.py:368
 #, python-brace-format
 msgid "Action script {} failed: {}"
 msgstr "アクションスクリプト {} が失敗しました: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 297
-#: usr/share/biglinux/biglinux-settings/base_page.py:372
+#: usr/share/biglinux/biglinux-settings/base_page.py:374
 #, python-brace-format
 msgid "Error running action script {}: {}"
 msgstr "アクションスクリプト {} の実行中にエラーが発生しました: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 307
-#: usr/share/biglinux/biglinux-settings/base_page.py:383
+#: usr/share/biglinux/biglinux-settings/base_page.py:385
 msgid "Action completed successfully"
 msgstr "アクションが正常に完了しました"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 310
-#: usr/share/biglinux/biglinux-settings/base_page.py:386
+#: usr/share/biglinux/biglinux-settings/base_page.py:391
 #, python-brace-format
 msgid "Action failed: {}"
 msgstr "アクションが失敗しました: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 215
-#: usr/share/biglinux/biglinux-settings/base_page.py:420
+#: usr/share/biglinux/biglinux-settings/base_page.py:425
 msgid "Recommended"
 msgstr "推奨"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 238
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 326
-#: usr/share/biglinux/biglinux-settings/base_page.py:443
-#: usr/share/biglinux/biglinux-settings/base_page.py:528
+#: usr/share/biglinux/biglinux-settings/base_page.py:448
+#: usr/share/biglinux/biglinux-settings/base_page.py:533
 #, python-brace-format
 msgid "{}: additional information"
 msgstr "{}: 追加情報"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 251
-#: usr/share/biglinux/biglinux-settings/base_page.py:456
+#: usr/share/biglinux/biglinux-settings/base_page.py:461
 msgid "Learn more"
 msgstr "詳細を見る"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 257
-#: usr/share/biglinux/biglinux-settings/base_page.py:462
+#: usr/share/biglinux/biglinux-settings/base_page.py:467
 #, python-brace-format
 msgid "{}: learn more"
 msgstr "{}: 詳しく学ぶ"
@@ -913,7 +917,7 @@ msgstr "{}: 詳しく学ぶ"
 # settings/system_usability_page.py, line: 206
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 165
-#: usr/share/biglinux/biglinux-settings/base_page.py:566
+#: usr/share/biglinux/biglinux-settings/base_page.py:571
 msgid "Unavailable: script not found."
 msgstr "利用できません: スクリプトが見つかりません。"
 
@@ -923,7 +927,7 @@ msgstr "利用できません: スクリプトが見つかりません。"
 # settings/system_usability_page.py, line: 218
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 177
-#: usr/share/biglinux/biglinux-settings/base_page.py:582
+#: usr/share/biglinux/biglinux-settings/base_page.py:587
 msgid "Enabled"
 msgstr "有効化されました"
 
@@ -933,7 +937,7 @@ msgstr "有効化されました"
 # settings/system_usability_page.py, line: 220
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 179
-#: usr/share/biglinux/biglinux-settings/base_page.py:584
+#: usr/share/biglinux/biglinux-settings/base_page.py:589
 msgid "Disabled"
 msgstr "無効"
 
@@ -943,7 +947,7 @@ msgstr "無効"
 # settings/system_usability_page.py, line: 223
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 182
-#: usr/share/biglinux/biglinux-settings/base_page.py:590
+#: usr/share/biglinux/biglinux-settings/base_page.py:595
 msgid ""
 "Enabled by system configuration (e.g., Real-Time Kernel) and cannot be "
 "changed here."
@@ -952,7 +956,7 @@ msgstr ""
 "更できません。"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 516
-#: usr/share/biglinux/biglinux-settings/base_page.py:594
+#: usr/share/biglinux/biglinux-settings/base_page.py:599
 msgid "Unavailable in this desktop environment."
 msgstr "このデスクトップ環境では利用できません。"
 
@@ -962,13 +966,13 @@ msgstr "このデスクトップ環境では利用できません。"
 # settings/system_usability_page.py, line: 225
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 184
-#: usr/share/biglinux/biglinux-settings/base_page.py:596
+#: usr/share/biglinux/biglinux-settings/base_page.py:601
 msgid "Unavailable: script returned invalid output."
 msgstr "利用できません: スクリプトが無効な出力を返しました。"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/base_page.py,
 # line: 261
-#: usr/share/biglinux/biglinux-settings/base_page.py:598
+#: usr/share/biglinux/biglinux-settings/base_page.py:603
 #, python-brace-format
 msgid "output from script {}: {}"
 msgstr "スクリプトからの出力 {}: {}"
@@ -979,13 +983,13 @@ msgstr "スクリプトからの出力 {}: {}"
 # settings/system_usability_page.py, line: 229
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 188
-#: usr/share/biglinux/biglinux-settings/base_page.py:604
+#: usr/share/biglinux/biglinux-settings/base_page.py:609
 msgid "Unavailable: script returned an error."
 msgstr "利用できません: スクリプトがエラーを返しました。"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 184
-#: usr/share/biglinux/biglinux-settings/base_page.py:605
+#: usr/share/biglinux/biglinux-settings/base_page.py:610
 #, python-brace-format
 msgid "Error checking state: {}"
 msgstr "エラー確認状態: {}"
@@ -996,7 +1000,7 @@ msgstr "エラー確認状態: {}"
 # settings/system_usability_page.py, line: 233
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/preload_page.py, line: 192
-#: usr/share/biglinux/biglinux-settings/base_page.py:608
+#: usr/share/biglinux/biglinux-settings/base_page.py:613
 msgid "Unavailable: failed to run script."
 msgstr "利用できません: スクリプトの実行に失敗しました。"
 
@@ -1004,100 +1008,101 @@ msgstr "利用できません: スクリプトの実行に失敗しました。"
 # 193
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 220
-#: usr/share/biglinux/biglinux-settings/base_page.py:609
-#: usr/share/biglinux/biglinux-settings/base_page.py:630
+#: usr/share/biglinux/biglinux-settings/base_page.py:614
+#: usr/share/biglinux/biglinux-settings/base_page.py:635
 #, python-brace-format
 msgid "Error running script {}: {}"
 msgstr "スクリプトの実行中にエラーが発生しました {}: {}"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 211
-#: usr/share/biglinux/biglinux-settings/base_page.py:638
+#: usr/share/biglinux/biglinux-settings/base_page.py:643
 #, python-brace-format
 msgid "Script output: {}"
 msgstr "スクリプト出力: {}"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 209
-#: usr/share/biglinux/biglinux-settings/base_page.py:646
+#: usr/share/biglinux/biglinux-settings/base_page.py:651
 msgid "State changed successfully"
 msgstr "状態が正常に変更されました"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 215
-#: usr/share/biglinux/biglinux-settings/base_page.py:655
+#: usr/share/biglinux/biglinux-settings/base_page.py:660
 #, python-brace-format
 msgid "Script failed with exit code: {}"
 msgstr "スクリプトは終了コードで失敗しました: {}"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 620
-#: usr/share/biglinux/biglinux-settings/base_page.py:688
+#: usr/share/biglinux/biglinux-settings/base_page.py:693
 #, python-brace-format
 msgid "{} sub-option available"
 msgid_plural "{} sub-options available"
 msgstr[0] "利用可能なサブオプションが {} 件あります"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:814
+#: usr/share/biglinux/biglinux-settings/base_page.py:819
+#: usr/share/biglinux/biglinux-settings/disks_page.py:253
 msgid "Try again"
 msgstr "再試行"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:819
+#: usr/share/biglinux/biglinux-settings/base_page.py:824
 #, python-brace-format
 msgid "{}: try again"
 msgstr "{}: 再試行"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:824
+#: usr/share/biglinux/biglinux-settings/base_page.py:829
 msgid "Could not check this setting."
 msgstr "この設定を確認できませんでした。"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 570
-#: usr/share/biglinux/biglinux-settings/base_page.py:926
+#: usr/share/biglinux/biglinux-settings/base_page.py:931
 msgid "off"
 msgstr "オフ"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 570
-#: usr/share/biglinux/biglinux-settings/base_page.py:926
+#: usr/share/biglinux/biglinux-settings/base_page.py:931
 msgid "on"
 msgstr "オン"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 574
-#: usr/share/biglinux/biglinux-settings/base_page.py:931
+#: usr/share/biglinux/biglinux-settings/base_page.py:936
 #, python-brace-format
 msgid "Changing {} to {}…"
 msgstr "{}を{}に変更中…"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 576
-#: usr/share/biglinux/biglinux-settings/base_page.py:934
+#: usr/share/biglinux/biglinux-settings/base_page.py:939
 msgid "Undo"
 msgstr "元に戻す"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 600
-#: usr/share/biglinux/biglinux-settings/base_page.py:965
+#: usr/share/biglinux/biglinux-settings/base_page.py:970
 msgid "Undo: reverted toggle"
 msgstr "元に戻す: 切り替えを元に戻しました"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 244
-#: usr/share/biglinux/biglinux-settings/base_page.py:996
+#: usr/share/biglinux/biglinux-settings/base_page.py:1001
 #, python-brace-format
 msgid "Changing {} to {}"
 msgstr "{}を{}に変更中"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 271
-#: usr/share/biglinux/biglinux-settings/base_page.py:1032
+#: usr/share/biglinux/biglinux-settings/base_page.py:1037
 #, python-brace-format
 msgid "ERROR: Failed to change {} to {}"
 msgstr "エラー: {} を {} に変更できませんでした。"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 274
-#: usr/share/biglinux/biglinux-settings/base_page.py:1037
+#: usr/share/biglinux/biglinux-settings/base_page.py:1042
 #, python-brace-format
 msgid "Failed to change setting: {}"
 msgstr "設定の変更に失敗しました: {}"
 
-#: usr/share/biglinux/biglinux-settings/base_page.py:1053
+#: usr/share/biglinux/biglinux-settings/base_page.py:1058
 msgid "Saved. It will take effect after the next restart."
 msgstr "保存しました。次回の再起動後に反映されます。"
 
@@ -1108,7 +1113,7 @@ msgstr "保存しました。次回の再起動後に反映されます。"
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 116
 #: usr/share/biglinux/biglinux-settings/devices_page.py:30
-#: usr/share/biglinux/biglinux-settings/main.py:382
+#: usr/share/biglinux/biglinux-settings/main.py:383
 msgid "Devices"
 msgstr "デバイス"
 
@@ -1258,6 +1263,1037 @@ msgstr "切断されました"
 msgid "Failed to change network device: {}"
 msgstr "ネットワークデバイスの変更に失敗しました: {}"
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py:155
+msgid ""
+"Saving asks for the password of your account, the same one you use to log in "
+"to the computer."
+msgstr ""
+"保存するときに、アカウントのパスワードを求められます。コンピューターにログイ"
+"ンするときのパスワードと同じです。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:159
+msgid ""
+"Saving asks for the password of an administrator account of this computer."
+msgstr ""
+"保存するときに、このコンピューターの管理者アカウントのパスワードを求められま"
+"す。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:172
+msgid "Unnamed disk"
+msgstr "名前のないディスク"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:183
+#, python-brace-format
+msgid "{name} — {size} on {model}"
+msgstr "{name} — {model} の {size}"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:187
+#, python-brace-format
+msgid "{name} — {size}"
+msgstr "{name} — {size}"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:217
+msgid "“.” and “..” cannot be folder names."
+msgstr "「.」と「..」はフォルダー名にできません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:219
+msgid "The folder name cannot contain “/”."
+msgstr "フォルダー名に「/」は使えません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:221
+msgid "The folder name cannot contain “#”."
+msgstr "フォルダー名に「#」は使えません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:223
+msgid "The folder name cannot contain “\\”."
+msgstr "フォルダー名に「\\」は使えません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:225
+msgid "The folder name cannot begin or end with a space."
+msgstr "フォルダー名の先頭と末尾に空白は使えません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:227
+msgid "This name is used by the system. Choose another one."
+msgstr "この名前はシステムで使われています。別の名前にしてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:230
+msgid "The name has invisible characters that are not accepted. Type it again."
+msgstr ""
+"受け付けられない見えない文字が名前に含まれています。入力し直してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:233
+msgid "This name is too long. Use a shorter one."
+msgstr "この名前は長すぎます。もっと短い名前にしてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:283
+#, python-brace-format
+msgid "“{}” already uses this folder name. Choose another one."
+msgstr "「{}」がすでにこのフォルダー名を使っています。別の名前にしてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:292
+#, python-brace-format
+msgid "No fixed name: the folder follows the disk's name ({})."
+msgstr "固定の名前なし: フォルダーはディスクの名前 ({}) に従います。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:294
+msgid "No fixed name: the folder follows the disk's name."
+msgstr "固定の名前なし: フォルダーはディスクの名前に従います。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:298
+#, python-brace-format
+msgid "Fixed folder: {}"
+msgstr "固定フォルダー: {}"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:305
+#, python-brace-format
+msgid ""
+"Fixed folder: {folder}. Today it belongs to “{disk}”, which gets another "
+"folder after restarting."
+msgstr ""
+"固定フォルダー: {folder}。現在は「{disk}」が使っていますが、そのディスクは再"
+"起動後に別のフォルダーになります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:309
+#, python-brace-format
+msgid ""
+"“{disk}” already uses {folder}. If you save this name, this disk gets a "
+"different folder after restarting. Choose another name."
+msgstr ""
+"「{disk}」がすでに {folder} を使っています。この名前を保存すると、再起動後に"
+"このディスクは別のフォルダーになります。別の名前にしてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:335
+msgid "Nothing yet"
+msgstr "まだありません"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:341
+#, python-brace-format
+msgid "{names} and {n} more"
+msgid_plural "{names} and {n} more"
+msgstr[0] "{names} ほか {n} 件"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:435
+#: usr/share/biglinux/biglinux-settings/disks_model.py:463
+msgid "Nothing changed: the password was not given."
+msgstr "何も変更されていません。パスワードが入力されませんでした。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:437
+msgid "This value was not accepted. Nothing changed."
+msgstr "この値は受け付けられませんでした。何も変更されていません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:440
+msgid "Try again."
+msgstr "もう一度お試しください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:447
+msgid ""
+"If it keeps happening, copy the technical details and show them to whoever "
+"looks after the computer, or ask for help on the BigLinux forum."
+msgstr ""
+"何度も起きる場合は、技術的な詳細をコピーして、コンピューターを管理している人"
+"に見せるか、BigLinux フォーラムで質問してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:459
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1102
+#, python-brace-format
+msgid "Saving to “{}” is still blocked"
+msgstr "「{}」への保存はまだできません"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:466
+msgid ""
+"This disk is no longer in the folder it was given when the computer started. "
+"Nothing was changed. Restart the computer and try again."
+msgstr ""
+"このディスクは、コンピューターの起動時に割り当てられたフォルダーにありませ"
+"ん。何も変更されていません。コンピューターを再起動して、もう一度お試しくださ"
+"い。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:471
+msgid ""
+"Something is using this disk. Nothing was changed. Close what is using it, "
+"such as Steam, a game or a file window open on it, and try again."
+msgstr ""
+"このディスクは使用中です。何も変更されていません。Steam、ゲーム、このディスク"
+"を開いているファイルウィンドウなど、使用しているものを閉じてから、もう一度お"
+"試しください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:477
+msgid ""
+"Windows was not shut down completely, so only Windows can release this disk. "
+"Nothing was changed."
+msgstr ""
+"Windows が完全にシャットダウンされていないため、このディスクを解放できるのは "
+"Windows だけです。何も変更されていません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:486
+msgid "The repair was made, but the disk is not available now"
+msgstr "修復は行われましたが、ディスクは現在使えません"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:487
+msgid "Restart the computer for it to become available again."
+msgstr "再び使えるようにするには、コンピューターを再起動してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:493
+msgid ""
+"The repair did not finish. The safest way now is to check the disk in "
+"Windows."
+msgstr ""
+"修復は完了しませんでした。いちばん安全なのは、Windows でディスクをチェックす"
+"ることです。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:501
+msgid ""
+"The disk could not be examined. Nothing was changed. Try again in a moment."
+msgstr ""
+"ディスクを調べられませんでした。何も変更されていません。少し待ってから、もう"
+"一度お試しください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:509
+msgid "The disk is not available now"
+msgstr "ディスクは現在使えません"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:511
+msgid ""
+"The repair was not made, and the disk did not come back. Restart the "
+"computer for it to become available again."
+msgstr ""
+"修復は行われず、ディスクも戻りませんでした。再び使えるようにするには、コン"
+"ピューターを再起動してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:519
+msgid ""
+"A system program needed for this is missing. Nothing was changed. Update the "
+"system and try again."
+msgstr ""
+"必要なシステムプログラムが見つかりません。何も変更されていません。システムを"
+"更新して、もう一度お試しください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:527
+msgid "The repair could not start."
+msgstr "修復を開始できませんでした。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:536
+msgid ""
+"Now: start Windows and shut it down while holding the Shift key as you click "
+"Shut down. Then start the computer in BigLinux."
+msgstr ""
+"次の手順です。Windows を起動し、Shift キーを押しながら「シャットダウン」をク"
+"リックして終了します。そのあと、BigLinux でコンピューターを起動してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:547
+msgid "Did not become available the last time the computer started."
+msgstr "前回のコンピューター起動時には使えるようになりませんでした。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:549
+#, python-brace-format
+msgid "Protected against changes, in the folder {}."
+msgstr "フォルダー {} にあり、変更から保護されています。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:553
+msgid "View only: Windows was not shut down completely."
+msgstr "閲覧のみ: Windows が完全にシャットダウンされていません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:556
+msgid "View only: the disk needs to be checked."
+msgstr "閲覧のみ: ディスクのチェックが必要です。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:558
+msgid ""
+"View only: Windows was not shut down completely, or the computer lost power."
+msgstr ""
+"閲覧のみ: Windows が完全にシャットダウンされていないか、コンピューターの電源"
+"が突然切れました。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:561
+msgid "View only: the disk has errors that need to be checked."
+msgstr "閲覧のみ: ディスクにチェックが必要なエラーがあります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:563
+msgid "View only: the system could not open this disk for saving."
+msgstr "閲覧のみ: システムがこのディスクを保存できる状態で開けませんでした。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:565
+#, python-brace-format
+msgid "Available in the folder {}."
+msgstr "フォルダー {} で使えます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:567
+msgid "Does not become available when the computer starts."
+msgstr "コンピューターの起動時に使えるようにはなりません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:569
+msgid ""
+"Not available now. It becomes available the next time the computer starts."
+msgstr ""
+"現在は使えません。次回コンピューターを起動したときに使えるようになります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:579
+msgid "Not connected now. Its options are kept for when it comes back."
+msgstr ""
+"現在は接続されていません。オプションは、再び接続されたときのために保持されて"
+"います。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:581
+#, python-brace-format
+msgid "Identifier: {}."
+msgstr "識別子: {}。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:592
+msgid "After restarting: not available."
+msgstr "再起動後: 使えません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:595
+#, python-brace-format
+msgid "After restarting: folder {}."
+msgstr "再起動後: フォルダー {}。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:597
+msgid "After restarting: protected against changes."
+msgstr "再起動後: 変更から保護されます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:599
+msgid "After restarting: it accepts changes again."
+msgstr "再起動後: 再び変更を受け付けます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:628
+msgid ""
+"Your files are still on the disk and can be opened; only saving is blocked."
+msgstr ""
+"ファイルはディスクに残っており、開くことができます。保存だけができない状態で"
+"す。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:630
+msgid "How to save files to this disk again"
+msgstr "このディスクに再びファイルを保存できるようにする方法"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:635
+msgid ""
+"If you use Windows, check the disk there: right-click the disk, then "
+"Properties, Tools, Check. If there are important files on it without a copy, "
+"copy them to another disk first."
+msgstr ""
+"Windows をお使いの場合は、Windows でディスクをチェックしてください。ディスク"
+"を右クリックして、「プロパティ」、「ツール」、「チェック」の順に選びます。コ"
+"ピーのない大切なファイルがある場合は、先に別のディスクへコピーしてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:643
+msgid "What to do"
+msgstr "対処方法"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:645
+msgid ""
+"Restart the computer to try again. If it still does not appear, copy the "
+"details and show them to whoever looks after the computer, or ask for help "
+"on the BigLinux forum."
+msgstr ""
+"コンピューターを再起動して、もう一度お試しください。それでも表示されない場合"
+"は、詳細をコピーして、コンピューターを管理している人に見せるか、BigLinux "
+"フォーラムで質問してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:659
+msgid ""
+"Your files are still on the disk and can be opened; only saving is blocked. "
+"It is not a defect: Windows does this to start faster."
+msgstr ""
+"ファイルはディスクに残っており、開くことができます。保存だけができない状態で"
+"す。故障ではありません。Windows が起動を速くするために、こうしています。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:664
+msgid ""
+"To keep it from happening again: in Windows, open Control Panel, Power "
+"Options, “Choose what the power buttons do”, and untick “Turn on fast "
+"startup”."
+msgstr ""
+"再発を防ぐには、Windows で「コントロール パネル」、「電源オプション」、「電源"
+"ボタンの動作の選択」の順に開き、「高速スタートアップを有効にする (推奨)」の"
+"チェックを外します。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:675
+msgid ""
+"If you use Windows: start it and let it check the disk. It usually offers "
+"this by itself; if not, right-click the disk, then Properties, Tools, Check."
+msgstr ""
+"Windows をお使いの場合は、Windows を起動してディスクをチェックしてください。"
+"通常は Windows 側から案内が表示されます。表示されない場合は、ディスクを右ク"
+"リックして、「プロパティ」、「ツール」、「チェック」の順に選びます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:681
+msgid ""
+"If you use Windows: start it and shut it down while holding the Shift key as "
+"you click Shut down. Then start the computer in BigLinux."
+msgstr ""
+"Windows をお使いの場合は、Windows を起動し、Shift キーを押しながら「シャット"
+"ダウン」をクリックして終了してください。そのあと、BigLinux でコンピューターを"
+"起動します。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:688
+msgid ""
+"Restart the computer. If it stays like this, the disk may be write-protected "
+"or damaged: copy the details and show them to whoever looks after the "
+"computer, or ask for help on the BigLinux forum."
+msgstr ""
+"コンピューターを再起動してください。このままの場合は、ディスクが書き込み禁止"
+"になっているか、損傷している可能性があります。詳細をコピーして、コンピュー"
+"ターを管理している人に見せるか、BigLinux フォーラムで質問してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:700
+msgid "System disk: BigLinux is installed here."
+msgstr "システムディスク: BigLinux がインストールされています。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:703
+msgid ""
+"Set up in the system file /etc/fstab, which looks after it instead of this "
+"page."
+msgstr ""
+"システムファイル /etc/fstab で設定されています。このページではなく、そちらで"
+"管理されます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:706
+msgid ""
+"External or USB disk: it becomes available when you plug it in and open it."
+msgstr ""
+"外付けディスクまたは USB ディスク: 接続して開くと使えるようになります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:709
+msgid ""
+"Reserved for the system (startup, recovery or another operating system). "
+"Hidden on purpose."
+msgstr ""
+"システム用に確保されています (起動、回復、または別のオペレーティングシステ"
+"ム)。意図的に非表示にしています。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py:714
+msgid ""
+"The system has not finished recognizing it. Open this page again in a "
+"moment; if it stays like this, restart the computer."
+msgstr ""
+"システムがまだ認識を終えていません。少し待ってからこのページをもう一度開いて"
+"ください。このままの場合は、コンピューターを再起動してください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:65
+msgid "Every account"
+msgstr "すべてのアカウント"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:66
+msgid "Only the owner account; the others just view"
+msgstr "所有者のアカウントのみ。ほかのアカウントは閲覧のみ"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:67
+msgid "Only the owner account; the others have no access"
+msgstr "所有者のアカウントのみ。ほかのアカウントはアクセス不可"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:75
+msgid "Linux kernel"
+msgstr "Linux カーネル"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:83
+msgid ""
+"Linux kernel driver: faster, with limits. A disk that needs to be checked "
+"stays view only. Files one account creates are view only for the other "
+"accounts. Deleting or renaming a file with ? * < > or \" in its name makes "
+"the whole disk view only."
+msgstr ""
+"Linux カーネルのドライバー: 高速ですが、制限があります。チェックが必要なディ"
+"スクは閲覧のみになります。あるアカウントが作成したファイルは、ほかのアカウン"
+"トからは閲覧のみになります。名前に ? * < > または \" を含むファイルを削除また"
+"は名前変更すると、ディスク全体が閲覧のみになります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:90
+msgid ""
+"ntfs-3g: like lowntfs-3g, but it cannot treat upper and lower case as the "
+"same."
+msgstr ""
+"ntfs-3g: lowntfs-3g と同じですが、大文字と小文字を同じものとして扱うことはで"
+"きません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:93
+msgid ""
+"lowntfs-3g: recommended, the one BigLinux has always used. It saves even to "
+"a disk that needs to be checked and shares new files with every account."
+msgstr ""
+"lowntfs-3g: 推奨。BigLinux が以前から一貫して使っているドライバーです。チェッ"
+"クが必要なディスクにも保存でき、新しいファイルはすべてのアカウントで共有され"
+"ます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:126
+#: usr/share/biglinux/biglinux-settings/main.py:385
+msgid "Disks and partitions"
+msgstr "ディスクとパーティション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:128
+msgid ""
+"The disks inside this computer that become available by themselves when it "
+"starts. Nothing here deletes your files or formats disks. Option changes "
+"apply after the computer restarts."
+msgstr ""
+"コンピューターの起動時に自動で使えるようになる、内蔵ディスクです。ここでの操"
+"作で、ファイルが削除されたり、ディスクがフォーマットされたりすることはありま"
+"せん。オプションの変更は、コンピューターの再起動後に反映されます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:144
+msgid "Changes saved"
+msgstr "変更を保存しました"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:145
+msgid "Restart the computer to apply them. It can be now or later."
+msgstr ""
+"反映するには、コンピューターを再起動してください。今でも後でも構いません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:149
+msgid "Restart…"
+msgstr "再起動…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:174
+msgid "A system component is missing"
+msgstr "システムコンポーネントがありません"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:176
+msgid ""
+"The program that makes the disks available at startup (Big-Mount) is not "
+"installed. Install the big-mount package and open this page again."
+msgstr ""
+"起動時にディスクを使えるようにするプログラム (Big-Mount) がインストールされて"
+"いません。big-mount パッケージをインストールしてから、このページをもう一度開"
+"いてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:210
+msgid "This page needs a system update"
+msgstr "このページにはシステムの更新が必要です"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:211
+msgid "Update the system and open this page again."
+msgstr "システムを更新してから、このページをもう一度開いてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:216
+msgid "Could not read the disks"
+msgstr "ディスクを読み取れませんでした"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:217
+msgid "Nothing was changed. Try again."
+msgstr "何も変更されていません。もう一度お試しください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:240
+msgid "Reading the disks…"
+msgstr "ディスクを読み取っています…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:265
+#: usr/share/biglinux/biglinux-settings/disks_page.py:753
+msgid "Technical details"
+msgstr "技術的な詳細"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:270
+msgid "Copy"
+msgstr "コピー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:278
+msgid "Details copied"
+msgstr "詳細をコピーしました"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:302
+#, python-brace-format
+msgid ""
+"{} disk with a warning. Open the row with the warning sign to see what to do."
+msgid_plural ""
+"{} disks with a warning. Open the rows with the warning sign to see what to "
+"do."
+msgstr[0] ""
+"警告のあるディスクが {} 個あります。対処方法を確認するには、警告マークの付い"
+"た行を開いてください。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:308
+msgid "If you change nothing here, everything keeps working as it is."
+msgstr "ここで何も変更しなければ、すべて今のまま動き続けます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:310
+msgid "Disks of this computer"
+msgstr "このコンピューターのディスク"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:319
+msgid "This computer has no other internal disk to make available"
+msgstr ""
+"このコンピューターには、使えるようにできるほかの内蔵ディスクはありません"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:328
+msgid "Others"
+msgstr "その他"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:331
+msgid "Partitions the system looks after by itself"
+msgstr "システムが自動で管理するパーティション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:333
+#, python-brace-format
+msgid "{} partition. There is nothing to adjust here."
+msgid_plural "{} partitions. There is nothing to adjust here."
+msgstr[0] "{} 個のパーティション。ここで調整することはありません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:340
+#: usr/share/biglinux/biglinux-settings/disks_page.py:525
+msgid "partition"
+msgstr "パーティション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:353
+msgid "Disks that are not connected"
+msgstr "接続されていないディスク"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:355
+msgid ""
+"Options kept for disks that are not in this computer now. Removing the "
+"options does not touch the files on the disk."
+msgstr ""
+"現在このコンピューターにないディスクのオプションを保持しています。オプション"
+"を削除しても、ディスク上のファイルには影響しません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:366
+msgid "Remove options"
+msgstr "オプションを削除"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:369
+#, python-brace-format
+msgid "Remove the saved options of {}"
+msgstr "{} の保存済みオプションを削除"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:404
+msgid "The disks are not becoming available at startup"
+msgstr "起動時にディスクが使えるようになっていません"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:406
+msgid ""
+"This was turned off for the whole computer. Until it is turned on again, no "
+"disk in the list below becomes available by itself."
+msgstr ""
+"この機能はコンピューター全体でオフになっています。再びオンにするまで、下の一"
+"覧のどのディスクも自動では使えるようになりません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:413
+msgid "Turn On"
+msgstr "オンにする"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:426
+#: usr/share/biglinux/biglinux-settings/disks_page.py:449
+msgid "General options"
+msgstr "全般のオプション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:427
+msgid "They apply to every disk that has no choice of its own."
+msgstr "個別の設定がないすべてのディスクに適用されます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:432
+msgid "Make the disks available when the computer starts"
+msgstr "コンピューターの起動時にディスクを使えるようにする"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:434
+msgid ""
+"When off, only the disks with this option turned on in their own row become "
+"available."
+msgstr ""
+"オフにすると、各ディスクの行でこのオプションをオンにしたディスクだけが使える"
+"ようになります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:440
+msgid "automount"
+msgstr "自動マウント"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:440
+#: usr/share/biglinux/biglinux-settings/disks_page.py:597
+msgid "mount"
+msgstr "マウント"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:444
+msgid "Advanced options"
+msgstr "詳細オプション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:445
+msgid "Accounts, NTFS driver and other technical options"
+msgstr "アカウント、NTFS ドライバー、その他の技術的なオプション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:453
+#: usr/share/biglinux/biglinux-settings/disks_page.py:675
+msgid "Who can change the files"
+msgstr "ファイルを変更できるアカウント"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:455
+msgid ""
+"Applies to disks in a Windows format (NTFS, exFAT and FAT). Disks in a Linux "
+"format keep their own permissions."
+msgstr ""
+"Windows 形式 (NTFS、exFAT、FAT) のディスクに適用されます。Linux 形式のディス"
+"クは、それぞれの権限をそのまま保ちます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:463
+#: usr/share/biglinux/biglinux-settings/disks_page.py:687
+#: usr/share/biglinux/biglinux-settings/disks_page.py:712
+msgid "permissions"
+msgstr "権限"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:463
+msgid "shared"
+msgstr "共有"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:465
+#: usr/share/biglinux/biglinux-settings/disks_page.py:694
+msgid "Account that owns the files"
+msgstr "ファイルの所有者のアカウント"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:467
+msgid ""
+"On disks in a Windows format, every file appears as belonging to this "
+"account."
+msgstr ""
+"Windows 形式のディスクでは、すべてのファイルがこのアカウントのものとして表示"
+"されます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:474
+#: usr/share/biglinux/biglinux-settings/disks_page.py:701
+msgid "owner"
+msgstr "所有者"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:474
+msgid "user"
+msgstr "ユーザー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:476
+#: usr/share/biglinux/biglinux-settings/disks_page.py:722
+msgid "driver"
+msgstr "ドライバー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:483
+msgid ""
+"Leave it off. Needed only to use another Linux system stored on these disks "
+"(chroot or container). When on, a program stored there can act as "
+"administrator of this computer."
+msgstr ""
+"オフのままにしてください。これらのディスクに入っている別の Linux システム "
+"(chroot またはコンテナー) を使う場合にだけ必要です。オンにすると、そこに保存"
+"されているプログラムがこのコンピューターの管理者として動作できてしまいます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:507
+msgid "Needs attention"
+msgstr "注意が必要"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:512
+msgid "Protected against changes"
+msgstr "変更から保護"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:524
+#: usr/share/biglinux/biglinux-settings/performance_page.py:106
+msgid "disk"
+msgstr "ディスク"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:540
+msgid "Copy details"
+msgstr "詳細をコピー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:544
+#: usr/share/biglinux/biglinux-settings/disks_page.py:557
+msgid "repair"
+msgstr "修復"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:549
+msgid "No longer use Windows on this computer?"
+msgstr "このコンピューターで Windows を使わなくなりましたか?"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:551
+msgid "BigLinux can make a basic repair so the disk accepts files again."
+msgstr ""
+"BigLinux で基本的な修復を行い、ディスクがファイルを再び受け付けるようにできま"
+"す。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:554
+msgid "Allow saving again…"
+msgstr "再び保存できるようにする…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:560
+msgid "Folder"
+msgstr "フォルダー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:563
+msgid "Open"
+msgstr "開く"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:566
+#, python-brace-format
+msgid "Open the folder of {}"
+msgstr "{} のフォルダーを開く"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:570
+#: usr/share/biglinux/biglinux-settings/disks_page.py:821
+msgid "folder"
+msgstr "フォルダー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:577
+#, python-brace-format
+msgid "Same options as {}"
+msgstr "{} と同じオプション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:579
+msgid ""
+"These disks have the same internal identifier, usually because one is an "
+"exact copy (clone) of the other. Every change made here applies to all of "
+"them."
+msgstr ""
+"これらのディスクは内部の識別子が同じです。通常は、一方がもう一方の完全なコ"
+"ピー (クローン) であるためです。ここで行った変更は、すべてのディスクに適用さ"
+"れます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:589
+msgid "Make available when the computer starts"
+msgstr "コンピューターの起動時に使えるようにする"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:591
+msgid ""
+"When off, the disk does not appear at startup, and programs that use its "
+"folder (such as Steam) do not find it."
+msgstr ""
+"オフにすると、起動時にディスクが表示されず、そのフォルダーを使うプログラム "
+"(Steam など) からも見つかりません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:601
+msgid "Protect against changes (read-only)"
+msgstr "変更から保護する (読み取り専用)"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:603
+msgid ""
+"BigLinux only reads this disk: nothing on it can be saved, changed or "
+"deleted. Useful to protect Windows."
+msgstr ""
+"BigLinux はこのディスクを読み取るだけです。ディスク上のものは、保存、変更、削"
+"除のいずれもできません。Windows を保護したいときに便利です。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:609
+msgid "protect"
+msgstr "保護"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:609
+msgid "read-only"
+msgstr "読み取り専用"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:616
+msgid "Contains"
+msgstr "含まれるもの"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:649
+msgid "More options"
+msgstr "その他のオプション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:651
+msgid "Folder name, accounts and compatibility with Windows"
+msgstr "フォルダー名、アカウント、Windows との互換性"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:653
+msgid "Folder name and technical options"
+msgstr "フォルダー名と技術的なオプション"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:667
+#: usr/share/biglinux/biglinux-settings/disks_page.py:691
+#: usr/share/biglinux/biglinux-settings/disks_page.py:720
+#, python-brace-format
+msgid "General ({})"
+msgstr "全般 ({})"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:677
+msgid ""
+"This disk is protected, so no one changes files. This option still decides "
+"who can see them."
+msgstr ""
+"このディスクは保護されているため、だれもファイルを変更できません。それでも、"
+"ファイルを見られる人はこのオプションで決まります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:706
+msgid "Accounts and permissions"
+msgstr "アカウントと権限"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:708
+#, python-brace-format
+msgid ""
+"This disk uses a Linux format ({}), which keeps the owner and permissions of "
+"each file."
+msgstr ""
+"このディスクは Linux 形式 ({}) で、各ファイルの所有者と権限を保持します。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:725
+msgid "Treat upper and lower case as the same"
+msgstr "大文字と小文字を同じものとして扱う"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:727
+msgid ""
+"As on Windows: “Save.dat” and “save.dat” are the same file. Turn it on if a "
+"Windows game does not find files that are on the disk. With this on, a file "
+"cannot be renamed by changing only upper and lower case."
+msgstr ""
+"Windows と同じ動作です。「Save.dat」と「save.dat」は同じファイルになります。"
+"Windows 用のゲームがディスク上のファイルを見つけられない場合は、オンにしてく"
+"ださい。オンにすると、大文字と小文字だけを変えてファイル名を変更することはで"
+"きません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:735
+msgid "Not available with the ntfs-3g driver."
+msgstr "ntfs-3g ドライバーでは使えません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:737
+msgid "case"
+msgstr "大文字小文字"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:744
+msgid ""
+"Leave it off. Needed only to use another Linux system stored on this disk "
+"(chroot or container). When on, a program stored there can act as "
+"administrator of this computer."
+msgstr ""
+"オフのままにしてください。このディスクに入っている別の Linux システム "
+"(chroot またはコンテナー) を使う場合にだけ必要です。オンにすると、そこに保存"
+"されているプログラムがこのコンピューターの管理者として動作できてしまいます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:760
+msgid "Restore the original options of this disk…"
+msgstr "このディスクの元のオプションに戻す…"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:771
+msgid "Fixed folder name"
+msgstr "固定のフォルダー名"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:778
+msgid ""
+"With a fixed name, the folder stays the same even if the disk is renamed. "
+"Fixing the current folder changes nothing now. If you type a different name, "
+"the folder changes after restarting, and programs that use it (such as a "
+"Steam library) stop finding it until you point them to the new one."
+msgstr ""
+"名前を固定すると、ディスクの名前を変えても、フォルダーは同じままになります。"
+"現在のフォルダーを固定しても、今は何も変わりません。別の名前を入力すると、再"
+"起動後にフォルダーが変わり、そのフォルダーを使うプログラム (Steam ライブラリ"
+"など) は、新しいフォルダーを指定し直すまで見つけられなくなります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:787
+msgid "Fix the current folder"
+msgstr "現在のフォルダーを固定"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:790
+#, python-brace-format
+msgid "Fix the current folder of {}"
+msgstr "{} の現在のフォルダーを固定"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:836
+msgid "The last account that logged in"
+msgstr "最後にログインしたアカウント"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:845
+#, python-brace-format
+msgid "{} (your account)"
+msgstr "{} (あなたのアカウント)"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:886
+msgid "NTFS driver"
+msgstr "NTFS ドライバー"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:897
+msgid "Allow programs with special privileges (setuid)"
+msgstr "特別な権限を持つプログラムを許可する (setuid)"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:925
+msgid "Could not open the folder"
+msgstr "フォルダーを開けませんでした"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:951
+msgid "The change was not saved"
+msgstr "変更は保存されませんでした"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:957
+msgid "Could not restart"
+msgstr "再起動できませんでした"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:987
+msgid ""
+"The choices made for this disk on this page are removed, and it follows the "
+"general options again. No file is changed."
+msgstr ""
+"このページでこのディスクに対して行った選択が削除され、再び全般のオプションに"
+"従います。ファイルは変更されません。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:993
+#, python-brace-format
+msgid ""
+"Its folder goes back to following the disk's name after restarting. Programs "
+"that use the current folder ({}), such as a Steam library, will need to be "
+"pointed to the new one."
+msgstr ""
+"再起動後、フォルダーはディスクの名前に従う状態に戻ります。現在のフォルダー "
+"({}) を使っているプログラム (Steam ライブラリなど) は、新しいフォルダーを指定"
+"し直す必要があります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1000
+#, python-brace-format
+msgid "Restore the original options of “{}”?"
+msgstr "「{}」の元のオプションに戻しますか?"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1003
+msgid "Restore"
+msgstr "元に戻す"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1019
+msgid ""
+"If you still use Windows on this computer, the safest way is to cancel and "
+"let Windows check the disk."
+msgstr ""
+"このコンピューターでまだ Windows を使っている場合は、キャンセルして Windows "
+"にディスクをチェックさせるのがいちばん安全です。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1023
+msgid ""
+"Are there important files on this disk with no other copy? Cancel and copy "
+"them to another disk or USB stick first. While the disk is view only, it can "
+"be copied."
+msgstr ""
+"このディスクに、ほかにコピーのない大切なファイルはありませんか? その場合は"
+"キャンセルして、先に別のディスクや USB メモリーにコピーしてください。ディスク"
+"が閲覧のみの間でも、ファイルはコピーできます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1028
+msgid ""
+"This repair fixes basic errors and removes the block that keeps the disk "
+"view only. It does not delete files, but it changes the internal "
+"organization of the disk: if the disk has a more serious problem, the repair "
+"may not solve it or may make it worse. Windows will also skip the automatic "
+"check it would make of this disk the next time it started."
+msgstr ""
+"この修復は、基本的なエラーを直し、ディスクを閲覧のみにしている制限を解除しま"
+"す。ファイルは削除されませんが、ディスクの内部構造を変更します。ディスクに"
+"もっと深刻な問題がある場合は、修復で解決しないことや、悪化することもありま"
+"す。また、Windows は次回の起動時に行うはずだったこのディスクの自動チェックを"
+"行わなくなります。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1035
+msgid ""
+"First close whatever is using this disk, such as Steam, a game or a file "
+"window open on it. If something is still using it, nothing is changed and "
+"this page tells you."
+msgstr ""
+"先に、このディスクを使っているもの (Steam、ゲーム、このディスクを開いている"
+"ファイルウィンドウなど) を閉じてください。まだ使用中のものがある場合は、何も"
+"変更されず、このページでお知らせします。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1044
+#, python-brace-format
+msgid "Allow saving to “{}” again?"
+msgstr "「{}」への保存を再び許可しますか?"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1050
+msgid "Allow Saving"
+msgstr "保存を許可"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1099
+#, python-brace-format
+msgid "You can save to “{}” again."
+msgstr "「{}」に再び保存できます。"
+
+#: usr/share/biglinux/biglinux-settings/disks_page.py:1104
+msgid ""
+"The repair ran, but the disk is still view only. The safest way now is to "
+"check the disk in Windows."
+msgstr ""
+"修復は実行されましたが、ディスクは閲覧のみのままです。いちばん安全なのは、"
+"Windows でディスクをチェックすることです。"
+
 #: usr/share/biglinux/biglinux-settings/home_page.py:53
 msgid "On"
 msgstr "オン"
@@ -1280,7 +2316,7 @@ msgstr "オフ"
 # File: biglinux-settings/usr/share/biglinux/biglinux-
 # settings/usability/gamemode_dialog.py, line: 204
 #: usr/share/biglinux/biglinux-settings/home_page.py:62
-#: usr/share/biglinux/biglinux-settings/main.py:377
+#: usr/share/biglinux/biglinux-settings/main.py:378
 #: usr/share/biglinux/biglinux-settings/performance_page.py:9
 msgid "Performance"
 msgstr "パフォーマンス"
@@ -1377,102 +2413,102 @@ msgstr "確認中…"
 # 49
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 120
-#: usr/share/biglinux/biglinux-settings/main.py:49
+#: usr/share/biglinux/biglinux-settings/main.py:50
 msgid "BigLinux Settings"
 msgstr "BigLinux 設定"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 49
-#: usr/share/biglinux/biglinux-settings/main.py:125
+#: usr/share/biglinux/biglinux-settings/main.py:126
 msgid "BigLinux Community"
 msgstr "ビッグリナックスコミュニティ"
 
-#: usr/share/biglinux/biglinux-settings/main.py:261
+#: usr/share/biglinux/biglinux-settings/main.py:262
 msgid "Search settings…"
 msgstr "設定を検索…"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 185
-#: usr/share/biglinux/biglinux-settings/main.py:267
+#: usr/share/biglinux/biglinux-settings/main.py:268
 msgid "Search settings"
 msgstr "検索設定"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 192
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 195
-#: usr/share/biglinux/biglinux-settings/main.py:274
-#: usr/share/biglinux/biglinux-settings/main.py:277
+#: usr/share/biglinux/biglinux-settings/main.py:275
+#: usr/share/biglinux/biglinux-settings/main.py:278
 msgid "Toggle navigation sidebar"
 msgstr "ナビゲーションサイドバーを切り替える"
 
-#: usr/share/biglinux/biglinux-settings/main.py:284
-#: usr/share/biglinux/biglinux-settings/main.py:286
+#: usr/share/biglinux/biglinux-settings/main.py:285
+#: usr/share/biglinux/biglinux-settings/main.py:287
 msgid "Back to search results"
 msgstr "検索結果に戻る"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 202
-#: usr/share/biglinux/biglinux-settings/main.py:294
+#: usr/share/biglinux/biglinux-settings/main.py:295
 msgid "About"
 msgstr "情報"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 206
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 209
-#: usr/share/biglinux/biglinux-settings/main.py:298
-#: usr/share/biglinux/biglinux-settings/main.py:301
+#: usr/share/biglinux/biglinux-settings/main.py:299
+#: usr/share/biglinux/biglinux-settings/main.py:302
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: usr/share/biglinux/biglinux-settings/main.py:332
+#: usr/share/biglinux/biglinux-settings/main.py:333
 msgid "No results"
 msgstr "結果なし"
 
-#: usr/share/biglinux/biglinux-settings/main.py:334
+#: usr/share/biglinux/biglinux-settings/main.py:335
 msgid "Try other words, like “don't sleep”, “remote access” or “battery”."
 msgstr ""
 "「スリープしない」「リモートアクセス」「バッテリー」など、別の言葉をお試しく"
 "ださい。"
 
-#: usr/share/biglinux/biglinux-settings/main.py:362
+#: usr/share/biglinux/biglinux-settings/main.py:363
 msgid "Home"
 msgstr "ホーム"
 
 # File: biglinux-settings/usr/share/biglinux/biglinux-settings/main.py, line:
 # 108
-#: usr/share/biglinux/biglinux-settings/main.py:363
+#: usr/share/biglinux/biglinux-settings/main.py:364
 #: usr/share/biglinux/biglinux-settings/system_page.py:11
 msgid "System"
 msgstr "システム"
 
-#: usr/share/biglinux/biglinux-settings/main.py:365
+#: usr/share/biglinux/biglinux-settings/main.py:366
 #: usr/share/biglinux/biglinux-settings/usability_page.py:9
 msgid "Appearance & Usage"
 msgstr "外観と操作"
 
-#: usr/share/biglinux/biglinux-settings/main.py:371
+#: usr/share/biglinux/biglinux-settings/main.py:372
 #: usr/share/biglinux/biglinux-settings/sleep_page.py:63
 msgid "Power & Suspend"
 msgstr "電源とスリープ"
 
-#: usr/share/biglinux/biglinux-settings/main.py:442
+#: usr/share/biglinux/biglinux-settings/main.py:449
 msgid "More features"
 msgstr "その他の機能"
 
-#: usr/share/biglinux/biglinux-settings/main.py:584
+#: usr/share/biglinux/biglinux-settings/main.py:591
 #, python-brace-format
 msgid "{} result"
 msgid_plural "{} results"
 msgstr[0] "{} 件の結果"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 441
-#: usr/share/biglinux/biglinux-settings/main.py:611
+#: usr/share/biglinux/biglinux-settings/main.py:618
 msgid "Open setting"
 msgstr "設定を開く"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 446
-#: usr/share/biglinux/biglinux-settings/main.py:616
+#: usr/share/biglinux/biglinux-settings/main.py:623
 #, python-brace-format
 msgid "Open {} setting"
 msgstr "{} 設定を開く"
 
 # File: usr/share/biglinux/biglinux-settings/main.py, line: 469
-#: usr/share/biglinux/biglinux-settings/main.py:711
+#: usr/share/biglinux/biglinux-settings/main.py:718
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -1653,10 +2689,6 @@ msgstr ""
 #: usr/share/biglinux/biglinux-settings/performance_page.py:106
 msgid "SMART"
 msgstr "SMART"
-
-#: usr/share/biglinux/biglinux-settings/performance_page.py:106
-msgid "disk"
-msgstr "ディスク"
 
 #: usr/share/biglinux/biglinux-settings/performance_page.py:106
 msgid "smartd"
@@ -2033,8 +3065,8 @@ msgid "extensions"
 msgstr "拡張機能"
 
 #: usr/share/biglinux/biglinux-settings/system_page.py:11
-msgid "Startup, disks and remote access."
-msgstr "起動、ディスク、リモートアクセスの設定です。"
+msgid "Startup and remote access."
+msgstr "起動とリモートアクセスの設定です。"
 
 #: usr/share/biglinux/biglinux-settings/system_page.py:21
 msgid "Remote terminal access (SSH)"
@@ -2115,30 +3147,6 @@ msgstr ""
 #: usr/share/biglinux/biglinux-settings/system_page.py:65
 msgid "splash"
 msgstr "スプラッシュ"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:70
-msgid "Disks"
-msgstr "ディスク"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:76
-msgid "Mount internal disks at startup"
-msgstr "内蔵ディスクを起動時にマウント"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:78
-msgid ""
-"Makes the partitions of the internal disks available automatically when the "
-"computer starts."
-msgstr ""
-"コンピューターの起動時に、内蔵ディスクのパーティションを自動的に使えるように"
-"します。"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:83
-msgid "auto-mount"
-msgstr "自動マウント"
-
-#: usr/share/biglinux/biglinux-settings/system_page.py:83
-msgid "partitions"
-msgstr "パーティション"
 
 #: usr/share/biglinux/biglinux-settings/usability_page.py:9
 msgid "Windows, keyboard and recent files."
@@ -2254,6 +3262,28 @@ msgstr "プライバシー"
 #: usr/share/biglinux/biglinux-settings/usability_page.py:79
 msgid "recent"
 msgstr "最近"
+
+#~ msgid "Startup, disks and remote access."
+#~ msgstr "起動、ディスク、リモートアクセスの設定です。"
+
+#~ msgid "Disks"
+#~ msgstr "ディスク"
+
+#~ msgid "Mount internal disks at startup"
+#~ msgstr "内蔵ディスクを起動時にマウント"
+
+#~ msgid ""
+#~ "Makes the partitions of the internal disks available automatically when "
+#~ "the computer starts."
+#~ msgstr ""
+#~ "コンピューターの起動時に、内蔵ディスクのパーティションを自動的に使えるよう"
+#~ "にします。"
+
+#~ msgid "auto-mount"
+#~ msgstr "自動マウント"
+
+#~ msgid "partitions"
+#~ msgstr "パーティション"
 
 # File: usr/share/biglinux/biglinux-settings/base_page.py, line: 294
 #, python-brace-format

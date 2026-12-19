@@ -502,6 +502,22 @@ def test_search_on_expander_title_lists_supported_children(page):
     assert unsupported not in rows
 
 
+def test_search_on_nested_expander_header(page):
+    group = PreferencesGroup()
+    disk = ExpanderRow("Data", "500 GB")
+    disk.add_row(ActionRow("Folder", "/mnt/Data"))
+    more = ExpanderRow("More options", "Compatibility with Windows")
+    driver = ActionRow("Driver", "lowntfs-3g")
+    more.add_row(driver)
+    disk.add_row(more)
+    group.add(disk)
+    content = Widget()
+    content.append(group)
+    page.content_box = content
+    rows = [row for row, _group in page.get_matching_rows("windows")]
+    assert rows == [driver]
+
+
 def test_search_skips_hidden_unsupported_children(page):
     build_search_page(page)
     assert page.get_matching_rows("rocm") == []
