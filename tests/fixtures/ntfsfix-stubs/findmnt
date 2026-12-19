@@ -1,0 +1,6 @@
+#!/bin/bash
+# "findmnt -rn -S DEV": DEV is mounted in the fake /proc/mounts
+: "${TESTROOT:?stub called outside the test}"
+[ "$#" -eq 3 ] && [ "$1" = -rn ] && [ "$2" = -S ] || { echo "stub findmnt: unsupported call: $*" >&2; exit 99; }
+while read -r src _; do [ "$src" = "$3" ] && exit 0; done < "$TESTROOT/proc/mounts"
+exit 1

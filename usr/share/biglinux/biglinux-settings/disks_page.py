@@ -1,8 +1,8 @@
 """Disks and partitions: which internal disks become available at startup.
 
-Every value shown comes from `bigmount --config-list`, read again after each
-change; nothing is cached. Option changes go through Big-Mount's privileged
-helper and apply after the computer restarts; the repair of a view-only NTFS
+Every value shown comes from disks_model.read_disks, read again after each
+change; nothing is cached. Option changes go through the root helpers in
+disks/ and apply after the computer restarts; the repair of a view-only NTFS
 disk applies at once. The words on screen come from disks_model.
 """
 
@@ -197,7 +197,7 @@ class DisksPage(BaseSettingsPage):
 
         def _read():
             try:
-                result = model.read_config_list(command)
+                result = model.read_disks(command)
             except model.ListError as error:
                 result = error
             GLib.idle_add(

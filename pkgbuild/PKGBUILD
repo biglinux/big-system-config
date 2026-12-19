@@ -7,6 +7,7 @@ depends=('gtk4' 'libadwaita' 'networkmanager' 'polkit' 'python' 'python-gobject'
 makedepends=('gettext' 'git' 'python-pytest' 'python-ruff' 'shellcheck')
 optdepends=(
     'baloo: KDE file indexer toggle'
+    'big-mount: Disks and partitions page'
     'curl: verified downloads for optional AI integrations'
     'git: install ComfyUI from a tagged release'
     'grub: GRUB timeout and kernel parameter toggles'

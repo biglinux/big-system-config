@@ -1,19 +1,22 @@
-"""The Big-Mount contract as the Disks and partitions page reads and writes it.
+"""The Disks and partitions page: what it reads and the words it shows.
 
-The fixture follows the version 1 shape Big-Mount documents for
-`bigmount --config-list`; expected argv and outcomes come from the helper's
-documented verbs and exit statuses (0 saved, 2 invalid, 1 failed, 126/127
-from pkexec when the password is not given).
+The fixture has the shape `disks_model.read_disks` returns. Expected argv and
+outcomes come from the root helpers' documented verbs and exit statuses (0
+saved, 2 invalid, 1 failed, 126/127 from pkexec when the password is not
+given).
 """
 
+import json
+import os
 import stat
 from pathlib import Path
 
 import pytest
 
 import disks_model as model
+import mount_settings
 
-FIXTURE = Path(__file__).parent / "fixtures" / "bigmount-config-list.json"
+FIXTURE = Path(__file__).parent / "fixtures" / "disks.json"
 
 
 @pytest.fixture(autouse=True)
@@ -25,15 +28,15 @@ def source_language(monkeypatch):
 
 @pytest.fixture
 def data():
-    return model.parse_config_list(FIXTURE.read_text(encoding="utf-8"))
+    return json.loads(FIXTURE.read_text(encoding="utf-8"))
 
 
 def by_uuid(data, uuid):
     return next(p for p in data["partitions"] if p["uuid"] == uuid)
 
 
-def fake_command(tmp_path, body):
-    script = tmp_path / "bigmount"
+def fake_command(tmp_path, body, name="bigmount"):
+    script = tmp_path / name
     script.write_text("#!/bin/sh\n" + body, encoding="utf-8")
     script.chmod(script.stat().st_mode | stat.S_IXUSR)
     return str(script)
@@ -44,39 +47,177 @@ def test_fixture_parses_every_decision(data):
     assert decisions == {"mount", "disabled", "fstab", "external", "hidden", "absent"}
 
 
+# lsblk --json --list --bytes --paths, as util-linux prints it
+LSBLK = {
+    "blockdevices": [
+        {
+            "name": "/dev/sdb",
+            "pkname": None,
+            "model": "WDC WD10EZEX",
+            "label": None,
+            "partlabel": None,
+            "fstype": None,
+            "size": 1000204886016,
+            "mountpoints": [None],
+        },
+        {
+            "name": "/dev/sdb1",
+            "pkname": "/dev/sdb",
+            "model": None,
+            "label": "Win",
+            "partlabel": "Basic data partition",
+            "fstype": "ntfs",
+            "size": 500000000000,
+            "mountpoints": ["/mnt/Win"],
+        },
+        {
+            "name": "/dev/sdb2",
+            "pkname": "/dev/sdb",
+            "model": None,
+            "label": "Dados",
+            "partlabel": None,
+            "fstype": "ext4",
+            "size": 400000000000,
+            "mountpoints": [None],
+        },
+    ]
+}
+
+
+@pytest.fixture
+def system(tmp_path, monkeypatch):
+    """A machine of two partitions on scratch paths: lsblk, systemctl and
+    modinfo are stubs on PATH; the settings, the flag and the status file
+    live under tmp_path."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (tmp_path / "lsblk.json").write_text(json.dumps(LSBLK), encoding="utf-8")
+    fake_command(bin_dir, f'cat "{tmp_path}/lsblk.json"\n', "lsblk")
+    fake_command(bin_dir, "exit 0\n", "systemctl")
+    fake_command(bin_dir, 'echo "NTFS read-write filesystem driver"\n', "modinfo")
+    monkeypatch.setenv("PATH", f"{bin_dir}:/usr/bin:/bin")
+    etc = tmp_path / "etc"
+    (etc / "big-mount.d").mkdir(parents=True)
+    monkeypatch.setattr(mount_settings, "SETTINGS_FILE", str(etc / "big-mount.conf"))
+    monkeypatch.setattr(mount_settings, "SETTINGS_DIR", str(etc / "big-mount.d"))
+    monkeypatch.setattr(mount_settings, "DISABLED_FLAG", str(etc / "bigmountall-no"))
+    monkeypatch.setattr(model, "STATUS_FILE", str(tmp_path / "status"))
+    (tmp_path / "status").write_text(
+        "# big-mount status v1: DEVICE UUID MOUNTPOINT STATE REASON\n"
+        "/dev/sdb1\tAA11\t/mnt/Win\tro\tntfs-hibernated\n"
+        "/dev/sdb2\tBB22\t/mnt/Dados\tfailed\tmount-exit-32\n",
+        encoding="utf-8",
+    )
+    plan = "plan\t/dev/sdb1\tAA11\tmount\t/mnt/Win\nplan\t/dev/sdb2\tBB22\tdisabled\t\n"
+    (tmp_path / "plan").write_text(plan, encoding="utf-8")
+    return (
+        tmp_path,
+        etc,
+        fake_command(tmp_path, f'[ "$1" = --plan ] && cat "{tmp_path}/plan"\n'),
+    )
+
+
+def test_read_disks_joins_every_source(system):
+    tmp_path, etc, bigmount = system
+    (etc / "big-mount.conf").write_text(
+        "AUTOMOUNT=no\nOWNER=Bad Name\n", encoding="utf-8"
+    )
+    (etc / "big-mount.d" / "BB22.conf").write_text("MOUNT=no # off\n", encoding="utf-8")
+    (etc / "big-mount.d" / "CC33.conf").write_text("NAME=Backup\n", encoding="utf-8")
+    data = model.read_disks(bigmount)
+
+    assert data["service_enabled"] is True
+    assert data["automount_disabled_by_file"] is False
+    assert data["kernel_ntfs"] is True
+    # The invalid OWNER is ignored, as the boot ignores it
+    assert data["global_stored"] == {"AUTOMOUNT": "no"}
+    assert data["global"]["AUTOMOUNT"] == "no"
+    assert data["global"]["OWNER"] == "last-login"
+
+    win, dados, backup = data["partitions"]
+    assert (win["device"], win["disk"], win["model"]) == (
+        "/dev/sdb1",
+        "/dev/sdb",
+        "WDC WD10EZEX",
+    )
+    assert win["mountpoints"] == ["/mnt/Win"]
+    assert win["planned_mountpoint"] == "/mnt/Win"
+    assert win["status"] == {"state": "ro", "reason": "ntfs-hibernated"}
+    # No file of its own: MOUNT follows the global AUTOMOUNT
+    assert win["settings"] == {}
+    assert win["effective"]["MOUNT"] == "no"
+    assert win["effective"]["NAME"] == ""
+    # Failed at boot and still not mounted: the boot's word holds
+    assert dados["status"] == {"state": "failed", "reason": "mount-exit-32"}
+    assert dados["planned_mountpoint"] == ""
+    assert dados["settings"] == {"MOUNT": "no"}
+    # Settings kept for a partition that is not connected
+    assert backup["decision"] == "absent"
+    assert (
+        backup["present"] is False
+        and backup["device"] == ""
+        and backup["status"] is None
+    )
+    assert backup["settings"] == {"NAME": "Backup"}
+    assert set(backup["effective"]) == set(mount_settings.PARTITION_KEYS)
+
+
 @pytest.mark.parametrize(
-    "text",
+    ("line", "mounted", "state"),
     [
-        "not json",
-        "[]",
-        '{"version": 2, "global": {}, "partitions": [], "users": []}',
-        '{"version": 1, "partitions": [], "users": []}',
-        '{"version": 1, "global": {}, "partitions": {}, "users": []}',
+        ("/dev/sdb1\tAA11\t/mnt/Win\tro\t-", ["/mnt/Win"], "ro"),
+        ("/dev/sdb1\tAA11\t/mnt/Win\tro\t-", [None], None),
+        ("/dev/sdb1\tAA11\t/mnt/Win\tro\t-", ["/run/media/u/Win"], None),
+        ("/dev/sdb1\tAA11\t/mnt/Win\tfailed\tmount-exit-1", [None], "failed"),
+        ("/dev/sdb1\tAA11\t/mnt/Win\tfailed\tmount-exit-1", ["/run/media/u/Win"], None),
     ],
 )
-def test_unreadable_answers_refused(text):
-    with pytest.raises(model.ListError):
-        model.parse_config_list(text)
+def test_boot_state_only_while_true(system, line, mounted, state):
+    tmp_path, _etc, bigmount = system
+    (tmp_path / "status").write_text(line + "\n", encoding="utf-8")
+    listing = json.loads(json.dumps(LSBLK))
+    listing["blockdevices"][1]["mountpoints"] = mounted
+    (tmp_path / "lsblk.json").write_text(json.dumps(listing), encoding="utf-8")
+    status = model.read_disks(bigmount)["partitions"][0]["status"]
+    assert (status or {}).get("state") == state
 
 
-def test_list_failure_carries_stderr(tmp_path):
-    command = fake_command(
-        tmp_path, 'echo "bigmount: cannot read /etc/big-mount.d" >&2; exit 1\n'
+def test_plan_failure_carries_stderr(system, tmp_path):
+    command = fake_command(tmp_path, 'echo "bigmount: broken" >&2; exit 1\n', "failing")
+    with pytest.raises(model.ListError, match="bigmount: broken") as error:
+        model.read_disks(command)
+    assert not error.value.needs_update
+
+
+def test_bigmount_without_plan_asks_update(system, tmp_path):
+    command = fake_command(tmp_path, 'echo "usage: bigmount" >&2; exit 2\n', "old")
+    with pytest.raises(model.ListError) as error:
+        model.read_disks(command)
+    assert error.value.needs_update
+
+
+def test_empty_plan_lists_nothing(system, tmp_path):
+    # Root on LUKS or LVM: no partition the boot would look at
+    assert (
+        model.read_disks(fake_command(tmp_path, "exit 0\n", "empty"))["partitions"]
+        == []
     )
-    with pytest.raises(model.ListError, match="cannot read /etc/big-mount.d"):
-        model.read_config_list(command)
 
 
-def test_list_runs_config_list(tmp_path):
-    command = fake_command(tmp_path, f'[ "$1" = --config-list ] && cat "{FIXTURE}"\n')
-    assert model.read_config_list(command)["version"] == 1
+@pytest.mark.skipif(os.geteuid() == 0, reason="root reads any file")
+@pytest.mark.parametrize("name", ["big-mount.conf", "big-mount.d/BB22.conf", "status"])
+def test_unreadable_file_is_error(system, name):
+    tmp_path, etc, bigmount = system
+    path = tmp_path / "status" if name == "status" else etc / name
+    path.write_text("MOUNT=no\n" if name != "status" else "", encoding="utf-8")
+    path.chmod(0)
+    with pytest.raises(model.ListError, match="Permission denied"):
+        model.read_disks(bigmount)
 
 
-def test_old_bigmount_asks_for_an_update(tmp_path):
-    # Versions without --config-list end with 0 and print nothing
-    command = fake_command(tmp_path, "exit 0\n")
-    with pytest.raises(model.ListError, match="big-mount"):
-        model.read_config_list(command)
+def test_missing_command_is_list_error(tmp_path):
+    with pytest.raises(model.ListError):
+        model.read_disks(str(tmp_path / "absent"))
 
 
 def test_view_only_text_by_reason():
@@ -113,11 +254,6 @@ def test_folder_used_by_another_partition(data):
     assert other is not None and other["uuid"] == "BE02A1C2A1C27E8F"
     assert model.folder_owner(data, jogos, "/mnt/Jogos") is None
     assert model.folder_owner(data, jogos, "/mnt/Nobody") is None
-
-
-def test_missing_command_is_list_error(tmp_path):
-    with pytest.raises(model.ListError):
-        model.read_config_list(str(tmp_path / "absent"))
 
 
 def test_permissions_only_option_filesystems(data):
@@ -196,18 +332,15 @@ def test_global_and_reset_argv():
 @pytest.mark.parametrize(
     ("changes", "helper"),
     [
-        ([("MOUNT", "no")], "/usr/lib/big-mount/bigmount-config-helper"),
-        ([("NOSUID", "no")], "/usr/lib/big-mount/bigmount-access-helper"),
-        ([("OWNER", "")], "/usr/lib/big-mount/bigmount-access-helper"),
-        (
-            [("MOUNT", "no"), ("OWNER", "bruno")],
-            "/usr/lib/big-mount/bigmount-access-helper",
-        ),
+        ([("MOUNT", "no")], model.HELPER),
+        ([("NOSUID", "no")], model.ACCESS_HELPER),
+        ([("OWNER", "")], model.ACCESS_HELPER),
+        ([("MOUNT", "no"), ("OWNER", "bruno")], model.ACCESS_HELPER),
     ],
 )
 def test_owner_and_setuid_ask_every_time(changes, helper):
-    # Big-Mount's settings helper refuses OWNER and NOSUID (exit 5): they go
-    # through the helper whose action asks the password every time
+    # The settings helper refuses OWNER and NOSUID (exit 5): they go through
+    # the helper whose action asks the password every time
     assert model.set_argv("AB12", changes)[1] == helper
     settings = dict(changes)
     assert model.reset_argv({"uuid": "AB12", "settings": settings})[1] == helper
@@ -219,7 +352,7 @@ def test_owner_and_setuid_ask_every_time(changes, helper):
         (0, "", "saved"),
         (126, "", "cancelled"),
         (127, "", "cancelled"),
-        (2, "bigmount-config-helper: NAME: contains /", "invalid"),
+        (2, "mountSettingsRun.py: not a valid setting", "invalid"),
         (1, "", "failed"),
     ],
 )
@@ -346,7 +479,7 @@ def test_ntfsfix_offered(changes, offered):
 
 
 def test_ntfsfix_outcome_follows_helper_codes():
-    # bigmount-ntfsfix-helper's documented exit codes
+    # The documented exit codes of disks/ntfsfixRun.sh
     assert model.ntfsfix_outcome(0, "", "Win")[0] == "reread"
     assert model.ntfsfix_outcome(126, "", "Win")[0] == "cancelled"
     bodies = {}
@@ -439,7 +572,7 @@ def test_name_check_kinds(data):
         "Fixed folder: /mnt/Jogos",
     )
     assert model.name_check(data, jogos, "a/b")[0] == "error"
-    # Another disk's stored name: refused by Big-Mount, so an error here too
+    # Another disk's stored name: refused by the helper, so an error here too
     assert model.name_check(data, windows, "Jogos")[0] == "error"
 
 

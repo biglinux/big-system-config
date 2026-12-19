@@ -192,6 +192,16 @@ brightness, LEDs and Wi-Fi, configured in `/etc/biglinux/sleep.conf`; and a
 **user service** (`biglinux-sleep-monitor`) that keeps GNOME Shell extensions
 healthy across suspend.
 
+The **Disks and partitions** page holds the settings of Big-Mount (package
+`big-mount`), which mounts internal partitions under `/mnt` at boot. It reads
+the boot's decision with `bigmount --plan` and its last result in
+`/run/big-mount/status`. `mount_settings.py` owns the format of
+`/etc/big-mount.conf` and `/etc/big-mount.d/<UUID>.conf` for the page and for
+the root helpers in `disks/`, which have polkit actions of their own in
+`usr/share/polkit-1/actions/org.biglinux.big-system-config.disks.policy`:
+`mountAccessRun.py` (owner and setuid, asks the password every time),
+`mountSettingsRun.py` (every other setting) and `ntfsfixRun.sh`.
+
 ## Project layout
 
 ```text
