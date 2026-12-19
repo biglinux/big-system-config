@@ -1,0 +1,8 @@
+#!/bin/bash
+# Drops the mount from the fake /proc/mounts; UMOUNT_FAIL: busy
+: "${TESTROOT:?stub called outside the test}"
+echo "umount $*" >> "$TESTROOT/mount.log"
+[ -n "${UMOUNT_FAIL:-}" ] && exit 32
+tgt="${*: -1}"
+grep -v -- " $tgt " "$TESTROOT/proc/mounts" > "$TESTROOT/proc/mounts.new"
+mv -f -- "$TESTROOT/proc/mounts.new" "$TESTROOT/proc/mounts"

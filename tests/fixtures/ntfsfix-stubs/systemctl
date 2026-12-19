@@ -1,0 +1,7 @@
+#!/bin/bash
+# The boot run mounts again what $TESTROOT/remount holds (/proc/mounts lines)
+: "${TESTROOT:?stub called outside the test}"
+echo "$*" >> "$TESTROOT/systemctl.log"
+if [ "$*" = "restart big-mount.service" ] && [ -r "$TESTROOT/remount" ]; then
+    cat "$TESTROOT/remount" >> "$TESTROOT/proc/mounts"
+fi

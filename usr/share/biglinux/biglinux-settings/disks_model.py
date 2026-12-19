@@ -1,11 +1,12 @@
-"""Data side of the Disks and partitions page: the Big-Mount contract.
+"""Data side of the Disks and partitions page.
 
-Big-Mount owns the settings of the partitions it mounts at startup. It lists
-them with `bigmount --config-list` (one JSON object, run as the user) and
-writes them only through its privileged helpers, started with pkexec. This
-module reads that list, builds the helpers' argv, and turns states and exit
-statuses into the words the page shows. It never touches GTK, so the page
-logic is tested without a display.
+Big-Mount mounts the internal partitions at startup. This module reads what
+the page shows, as the person: the decision for each partition from
+`bigmount --plan` (the boot code itself), the devices from lsblk, what the
+last boot did from /run/big-mount/status and the settings through
+mount_settings. It builds the argv of the root helpers in disks/, started
+with pkexec, and turns states and exit statuses into the words the page
+shows. It never touches GTK, so the page logic is tested without a display.
 
 On screen a partition is a "disk", mounted is "available" and read-only is
 "view only": the words of the people this page is for. The technical terms
@@ -15,21 +16,22 @@ stay in the advanced rows and in the copyable technical details.
 import grp
 import json
 import os
+import pwd
 import re
 import shutil
 import subprocess
 
-from config import _, ngettext
+import mount_settings as settings
+from config import BASE_DIR, _, ngettext
 
-HELPER = "/usr/lib/big-mount/bigmount-config-helper"
+HELPER = os.path.join(BASE_DIR, "disks", "mountSettingsRun.py")
 # OWNER and NOSUID, and a reset of a partition that has them, go through this
-# one: its polkit action asks the password every time (BM_ACCESS_KEYS of
-# Big-Mount's settings.sh), and the settings helper refuses them
-ACCESS_HELPER = "/usr/lib/big-mount/bigmount-access-helper"
-ACCESS_KEYS = ("NOSUID", "OWNER")
-# Runs ntfsfix (polkit action org.biglinux.big-mount.ntfsfix)
-NTFSFIX_HELPER = "/usr/lib/big-mount/bigmount-ntfsfix-helper"
-CONTRACT_VERSION = 1
+# one: its polkit action asks the password every time, and the settings
+# helper refuses them
+ACCESS_HELPER = os.path.join(BASE_DIR, "disks", "mountAccessRun.py")
+# Runs ntfsfix (polkit action org.biglinux.big-system-config.disks-ntfsfix)
+NTFSFIX_HELPER = os.path.join(BASE_DIR, "disks", "ntfsfixRun.sh")
+STATUS_FILE = "/run/big-mount/status"
 LIST_TIMEOUT_S = 30
 # pkexec ends with 126 when the person cancels the password dialog and 127
 # when the authorization is refused or the agent is missing
@@ -39,9 +41,6 @@ PKEXEC_CANCELLED = (126, 127)
 # (ext4, Btrfs, XFS...) keep the owner and permissions stored on the disk
 OPTION_PERMISSION_FS = ("ntfs", "vfat", "exfat")
 
-PERMISSION_VALUES = ("shared", "owner", "private")
-DRIVER_VALUES = ("lowntfs-3g", "ntfs-3g", "kernel")
-NAME_MAX_BYTES = 200
 # Read-only reasons Big-Mount records for an NTFS volume Windows left open
 WINDOWS_OPEN_REASONS = ("ntfs-hibernated", "ntfs-unclean")
 # The only state the repair helps: mounted view only, readable, with the mark.
@@ -59,10 +58,10 @@ CONTAINS_SHOWN = 4
 
 
 class ListError(Exception):
-    """`bigmount --config-list` failed or answered something unreadable.
+    """The disks could not be read.
 
     The message is the technical detail; `needs_update` is true when the
-    installed Big-Mount is older or newer than this page.
+    installed Big-Mount is older than this page.
     """
 
     def __init__(self, detail, needs_update=False):
@@ -75,11 +74,11 @@ def bigmount_path():
     return shutil.which("bigmount")
 
 
-def read_config_list(command):
-    """Run `bigmount --config-list` and return its parsed answer."""
+def _output(argv):
+    """Standard output of a command that must succeed; raises ListError."""
     try:
         result = subprocess.run(
-            [command, "--config-list"],
+            argv,
             capture_output=True,
             # A label that is not valid UTF-8 must not cost the whole page
             encoding="utf-8",
@@ -89,37 +88,190 @@ def read_config_list(command):
         )
     except subprocess.TimeoutExpired:
         raise ListError(
-            f"bigmount --config-list did not answer within {LIST_TIMEOUT_S} seconds"
+            f"{' '.join(argv)} did not answer within {LIST_TIMEOUT_S} seconds"
         ) from None
     except OSError as error:
         raise ListError(str(error)) from None
     if result.returncode != 0:
-        raise ListError(result.stderr.strip() or f"exit status {result.returncode}")
-    if not result.stdout.strip():
-        # Versions before these settings end with 0 and print nothing
-        raise ListError("big-mount: no --config-list output", needs_update=True)
-    return parse_config_list(result.stdout)
-
-
-def parse_config_list(text):
-    """Check the JSON answer against the contract version and shape."""
-    try:
-        data = json.loads(text)
-    except ValueError as error:
         raise ListError(
-            f"bigmount answered something that is not JSON: {error}"
-        ) from None
-    if not isinstance(data, dict):
-        raise ListError("bigmount answered something that is not a JSON object")
-    if data.get("version") != CONTRACT_VERSION:
-        raise ListError(
-            f"contract version {data.get('version')}, expected {CONTRACT_VERSION}",
-            needs_update=True,
+            result.stderr.strip() or f"{argv[0]}: exit status {result.returncode}",
+            # Big-Mount without --plan refuses the option
+            needs_update=argv[-1] == "--plan" and result.returncode == 2,
         )
-    for key, kind in (("global", dict), ("partitions", list), ("users", list)):
-        if not isinstance(data.get(key), kind):
-            raise ListError(f"bigmount left “{key}” out of its answer")
-    return data
+    return result.stdout
+
+
+def _succeeds(argv):
+    try:
+        result = subprocess.run(
+            argv, capture_output=True, timeout=LIST_TIMEOUT_S, check=False
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return result.returncode == 0
+
+
+def _kernel_ntfs():
+    """The kernel has the read-write ntfs driver of Linux 7.1+; older ones
+    name a read-only driver "ntfs" too."""
+    try:
+        result = subprocess.run(
+            ["modinfo", "-F", "description", "ntfs"],
+            capture_output=True,
+            encoding="utf-8",
+            timeout=LIST_TIMEOUT_S,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return result.stdout.strip() == "NTFS read-write filesystem driver"
+
+
+def _people():
+    """The accounts of people (UID_MIN..UID_MAX of /etc/login.defs), for OWNER."""
+    limits = {"UID_MIN": 1000, "UID_MAX": 60000}
+    try:
+        with open("/etc/login.defs", encoding="utf-8", errors="replace") as defs:
+            for line in defs:
+                fields = line.split()
+                if len(fields) >= 2 and fields[0] in limits and fields[1].isdigit():
+                    limits[fields[0]] = int(fields[1])
+    except FileNotFoundError:
+        pass
+    return [
+        {"name": p.pw_name, "full_name": p.pw_gecos.split(",")[0], "uid": p.pw_uid}
+        for p in pwd.getpwall()
+        if limits["UID_MIN"] <= p.pw_uid <= limits["UID_MAX"]
+        and settings.valid("partition", "OWNER", p.pw_name)
+    ]
+
+
+def _boot_status():
+    """What the last boot run did, by device: (folder, state, reason)."""
+    status = {}
+    try:
+        with open(STATUS_FILE, encoding="utf-8", errors="replace") as lines:
+            for line in lines:
+                fields = line.rstrip("\n").split("\t")
+                if len(fields) == 5 and fields[0].startswith("/dev/"):
+                    status[fields[0]] = (fields[2], fields[3], fields[4])
+    except FileNotFoundError:
+        # No boot run yet
+        pass
+    return status
+
+
+def _partition(device, uuid, decision, planned, devices, boot, global_settings):
+    """One partition of the page; DEVICE is "" when it is not connected."""
+    block = devices.get(device, {}) if device else {}
+    disk = device
+    for _step in range(8):
+        parent = devices.get(disk, {}).get("pkname")
+        if not parent:
+            break
+        disk = parent
+    mountpoints = [m for m in block.get("mountpoints") or [] if m]
+    # The boot's word holds while the partition is still where it was put (a
+    # failure, while it is not mounted at all)
+    status = None
+    if device in boot:
+        folder, state, reason = boot[device]
+        if (state == "failed" and not mountpoints) or folder in mountpoints:
+            status = {"state": state, "reason": reason or "-"}
+    stored = settings.read(
+        os.path.join(settings.SETTINGS_DIR, uuid + ".conf"), "partition"
+    )
+    effective = {
+        key: settings.in_force(stored, global_settings, key)
+        for key in settings.PARTITION_KEYS
+    }
+    effective["NAME"] = stored.get("NAME", "")
+    return {
+        "uuid": uuid,
+        "device": device,
+        "label": block.get("label") or "",
+        "partlabel": block.get("partlabel") or "",
+        "fstype": block.get("fstype") or "",
+        "disk": disk,
+        "model": devices.get(disk, {}).get("model") or "",
+        "decision": decision,
+        "planned_mountpoint": planned if decision == "mount" else "",
+        "size": block.get("size") or 0,
+        "present": bool(device),
+        "mountpoints": mountpoints,
+        "status": status,
+        "settings": stored,
+        "effective": effective,
+    }
+
+
+def read_disks(command):
+    """Everything the page shows, read again at each call."""
+    plan = _output([command, "--plan"])
+    listing = _output(
+        [
+            "lsblk",
+            "--json",
+            "--list",
+            "--bytes",
+            "--paths",
+            "--output",
+            "NAME,PKNAME,MODEL,LABEL,PARTLABEL,FSTYPE,SIZE,MOUNTPOINTS",
+        ]
+    )
+    try:
+        devices = {d["name"]: d for d in json.loads(listing)["blockdevices"]}
+    except (ValueError, KeyError, TypeError) as error:
+        raise ListError(f"lsblk answered something unreadable: {error}") from None
+    # An unreadable settings or status file is an error, never the defaults
+    try:
+        boot = _boot_status()
+        stored = settings.read(settings.SETTINGS_FILE, "global")
+        partitions = []
+        seen = set()
+        for line in plan.splitlines():
+            fields = line.split("\t")
+            if len(fields) != 5 or fields[0] != "plan":
+                continue
+            _word, device, uuid, decision, planned = fields
+            if not settings.uuid_valid(uuid):
+                continue
+            seen.add(uuid)
+            partitions.append(
+                _partition(device, uuid, decision, planned, devices, boot, stored)
+            )
+        # Settings kept for partitions that are not connected now
+        try:
+            entries = sorted(os.listdir(settings.SETTINGS_DIR))
+        except FileNotFoundError:
+            entries = []
+        for entry in entries:
+            uuid = entry.removesuffix(".conf")
+            path = os.path.join(settings.SETTINGS_DIR, entry)
+            if (
+                entry.endswith(".conf")
+                and settings.uuid_valid(uuid)
+                and uuid not in seen
+                and os.path.isfile(path)
+            ):
+                partitions.append(
+                    _partition("", uuid, "absent", "", devices, boot, stored)
+                )
+        return {
+            "automount_disabled_by_file": os.path.exists(settings.DISABLED_FLAG),
+            "service_enabled": _succeeds(
+                ["systemctl", "is-enabled", "--quiet", "big-mount.service"]
+            ),
+            "kernel_ntfs": _kernel_ntfs(),
+            "global": {
+                key: settings.in_force({}, stored, key) for key in settings.GLOBAL_KEYS
+            },
+            "global_stored": stored,
+            "users": _people(),
+            "partitions": partitions,
+        }
+    except OSError as error:
+        raise ListError(str(error)) from None
 
 
 def has_option_permissions(partition):
@@ -133,7 +285,7 @@ def is_ntfs(partition):
 
 def driver_values(kernel_ntfs):
     """NTFS drivers offered: the kernel one only where the kernel has it."""
-    return tuple(v for v in DRIVER_VALUES if kernel_ntfs or v != "kernel")
+    return tuple(v for v in settings.DRIVER_VALUES if kernel_ntfs or v != "kernel")
 
 
 def ignore_case_available(partition):
@@ -213,25 +365,22 @@ def report_text(partition):
 
 def name_error(name):
     """Why NAME cannot be a folder name under /mnt, or None when it can."""
-    if name in (".", ".."):
-        return _("“.” and “..” cannot be folder names.")
-    if "/" in name:
-        return _("The folder name cannot contain “/”.")
-    if "#" in name:
-        return _("The folder name cannot contain “#”.")
-    if "\\" in name:
-        return _("The folder name cannot contain “\\”.")
-    if name != name.strip():
-        return _("The folder name cannot begin or end with a space.")
-    if name == "user-mount":
-        return _("This name is used by the system. Choose another one.")
-    if any(ord(char) < 32 or 127 <= ord(char) < 160 for char in name):
-        return _(
+    fault = settings.name_fault(name)
+    # No name is no fixed folder: the folder follows the disk's name
+    if fault in (None, "empty"):
+        return None
+    return {
+        "dot": _("“.” and “..” cannot be folder names."),
+        "reserved": _("This name is used by the system. Choose another one."),
+        "slash": _("The folder name cannot contain “/”."),
+        "hash": _("The folder name cannot contain “#”."),
+        "backslash": _("The folder name cannot contain “\\”."),
+        "blank": _("The folder name cannot begin or end with a space."),
+        "control": _(
             "The name has invisible characters that are not accepted. Type it again."
-        )
-    if len(name.encode("utf-8")) > NAME_MAX_BYTES:
-        return _("This name is too long. Use a shorter one.")
-    return None
+        ),
+        "long": _("This name is too long. Use a shorter one."),
+    }[fault]
 
 
 def folder_owner(data, partition, folder):
@@ -377,7 +526,7 @@ def set_argv(target, changes):
     TARGET is "global" or a partition UUID. The helper validates everything
     again: this is a client of the trust boundary, not the boundary.
     """
-    access = any(key in ACCESS_KEYS for key, _value in changes)
+    access = any(key in settings.ACCESS_KEYS for key, _value in changes)
     return [
         "pkexec",
         ACCESS_HELPER if access else HELPER,
@@ -388,7 +537,7 @@ def set_argv(target, changes):
 
 
 def reset_argv(partition):
-    access = any(key in ACCESS_KEYS for key in partition.get("settings", {}))
+    access = any(key in settings.ACCESS_KEYS for key in partition.get("settings", {}))
     return ["pkexec", ACCESS_HELPER if access else HELPER, "reset", partition["uuid"]]
 
 
@@ -454,7 +603,7 @@ def ntfsfix_outcome(returncode, stderr, name):
 
     ("reread" | "cancelled" | "alert", heading, body, detail); "reread": the
     repair ran and the page reads the state again before saying it worked.
-    The statuses are bigmount-ntfsfix-helper's documented exit codes.
+    The statuses are the documented exit codes of disks/ntfsfixRun.sh.
     """
     blocked = _("Saving to “{}” is still blocked").format(name)
     if returncode == 0:

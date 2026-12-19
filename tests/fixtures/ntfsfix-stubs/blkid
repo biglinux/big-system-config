@@ -1,0 +1,4 @@
+#!/bin/bash
+# The filesystem type the test chose
+: "${TESTROOT:?stub called outside the test}"
+cat "$TESTROOT/fake-blkid"

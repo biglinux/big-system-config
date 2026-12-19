@@ -1,5 +1,4 @@
 {
-  "version": 1,
   "automount_disabled_by_file": false,
   "service_enabled": true,
   "kernel_ntfs": true,
