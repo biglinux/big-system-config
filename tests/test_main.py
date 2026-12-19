@@ -31,6 +31,9 @@ class TestHighlightText:
         assert "&lt;b&gt;" in result
         assert "<b>test</b>" in result
 
+    def test_entity_text_stays_literal(self):
+        assert _highlight_text("A&amp;B", "zz") == "A&amp;amp;B"
+
     def test_case_insensitive(self):
         result = _highlight_text("WiFi Settings", "wifi")
         assert "<b>WiFi</b>" in result

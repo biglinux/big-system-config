@@ -156,6 +156,7 @@ class DisksPage(BaseSettingsPage):
         content.append(self.body)
 
         self._load_generation = 0
+        self._reading = False
         self._data = None
         self._controls = {}
         self._expanded = set()
@@ -163,7 +164,13 @@ class DisksPage(BaseSettingsPage):
 
     # --- loading -----------------------------------------------------------
 
-    def sync_all_switches_async(self, on_done=None) -> None:
+    def refresh(self) -> None:
+        """Read the disks again when the page is shown; rebuild the rows only
+        if they changed, so a name being typed stays."""
+        if self.body.get_sensitive() and not self._reading:
+            self.sync_all_switches_async(rebuild_same=False)
+
+    def sync_all_switches_async(self, on_done=None, rebuild_same=True) -> None:
         """Read the disks in a worker; the page shows "reading" meanwhile."""
         self._load_generation += 1
         generation = self._load_generation
@@ -185,6 +192,7 @@ class DisksPage(BaseSettingsPage):
             return
         if self._data is None:
             self._show_loading()
+        self._reading = True
 
         def _read():
             try:
@@ -192,13 +200,19 @@ class DisksPage(BaseSettingsPage):
             except model.ListError as error:
                 result = error
             GLib.idle_add(
-                self._on_loaded, generation, result, _restart_available(), on_done
+                self._on_loaded,
+                generation,
+                result,
+                _restart_available(),
+                on_done,
+                rebuild_same,
             )
 
         threading.Thread(target=_read, daemon=True).start()
 
-    def _on_loaded(self, generation, result, can_restart, on_done):
+    def _on_loaded(self, generation, result, can_restart, on_done, rebuild_same):
         if generation == self._load_generation:
+            self._reading = False
             # Held insensitive since a write, so nothing is clicked on a
             # state that was not saved
             self.body.set_sensitive(True)
@@ -219,7 +233,7 @@ class DisksPage(BaseSettingsPage):
                         + model.keeps_happening(),
                         str(result),
                     )
-            else:
+            elif rebuild_same or result != self._data:
                 self._data = result
                 self._build(result)
         if on_done is not None:
@@ -228,7 +242,12 @@ class DisksPage(BaseSettingsPage):
 
     def _clear_body(self):
         self._remember_expanded()
+        if self._controls:
+            # Search results hold the rows about to be replaced: search again
+            # once the new ones are in
+            GLib.idle_add(self.main_window.refresh_search_results)
         self._controls = {}
+        self._forget_widget_data(self.body)
         child = self.body.get_first_child()
         while child:
             following = child.get_next_sibling()
@@ -931,10 +950,16 @@ class DisksPage(BaseSettingsPage):
     def _on_forget(self, _widget, partition):
         self._write(model.reset_argv(partition), (partition["uuid"], "expander"))
 
-    def _write(self, argv, focus_key):
-        """Run the helper in a worker, then read the real state again."""
+    def _hold(self, focus_key):
+        """Hold the page until the read after a write: a read already in
+        flight shows the state from before it, so its answer is dropped."""
         self._focus_key = focus_key
         self.body.set_sensitive(False)
+        self._load_generation += 1
+
+    def _write(self, argv, focus_key):
+        """Run the helper in a worker, then read the real state again."""
+        self._hold(focus_key)
 
         def _run():
             returncode, stderr = model.run_helper(argv)
@@ -1056,9 +1081,7 @@ class DisksPage(BaseSettingsPage):
     def _on_ntfsfix_response(self, _dialog, response, partition):
         if response != "repair":
             return
-        row_key = partition["device"]
-        self._focus_key = (row_key, "expander")
-        self.body.set_sensitive(False)
+        self._hold((partition["device"], "expander"))
         argv = model.ntfsfix_argv(partition["device"])
         name = model.disk_name(partition)
 

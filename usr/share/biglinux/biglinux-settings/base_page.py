@@ -68,6 +68,14 @@ class BaseSettingsPage(Adw.Bin):
         """Get a metadata attribute from a widget via centralized dict."""
         return self._widget_data.get(widget, {}).get(key, default)
 
+    def _forget_widget_data(self, ancestor: Gtk.Widget) -> None:
+        """Drop the data of the widgets inside ancestor, before they are removed."""
+        self._widget_data = {
+            widget: data
+            for widget, data in self._widget_data.items()
+            if not widget.is_ancestor(ancestor)
+        }
+
     def _get_switch_handler(self, switch: Gtk.Switch):
         """Return the active state-set handler for a switch (dangerous or normal)."""
         dangerous = self._get_wd(switch, "dangerous_handler")
@@ -1135,41 +1143,52 @@ class BaseSettingsPage(Adw.Bin):
         parts.extend(self._get_wd(row, "keywords", []))
         return normalize_search_text(" ".join(p for p in parts if p))
 
-    def _expander_child_rows(self, expander: Adw.ExpanderRow) -> list[Gtk.Widget]:
+    def _expander_children(self, expander: Adw.ExpanderRow) -> list[Gtk.Widget]:
         """Rows added to an ExpanderRow (they live in its Revealer's ListBox)."""
-        rows = []
         stack = [expander]
         while stack:
             widget = stack.pop()
             if isinstance(widget, Gtk.Revealer):
                 listbox = self._find_listbox_in_widget(widget)
-                for child in self._get_all_children(listbox) if listbox else []:
-                    # An expander inside an expander: its rows count, not its header
-                    if isinstance(child, Adw.ExpanderRow):
-                        rows.extend(self._expander_child_rows(child))
-                    else:
-                        rows.append(child)
-                continue
+                return self._get_all_children(listbox) if listbox else []
             stack.extend(self._get_all_children(widget))
-        return [
-            row
-            for row in rows
-            if isinstance(row, Adw.ActionRow)
-            and not self._get_wd(row, "hidden_no_support", False)
-        ]
+        return []
+
+    def _searchable(self, row: Gtk.Widget) -> bool:
+        """A setting row a search may list: not hidden for lack of support."""
+        return isinstance(row, Adw.ActionRow) and not self._get_wd(
+            row, "hidden_no_support", False
+        )
+
+    def _expander_leaf_rows(self, expander: Adw.ExpanderRow) -> list[Gtk.Widget]:
+        """Supported rows of an expander; a nested expander counts by its rows."""
+        rows = []
+        for child in self._expander_children(expander):
+            if isinstance(child, Adw.ExpanderRow):
+                rows.extend(self._expander_leaf_rows(child))
+            elif self._searchable(child):
+                rows.append(child)
+        return rows
 
     def _matching_expander_rows(
         self, expander: Adw.ExpanderRow, search_text: str
     ) -> list[Gtk.Widget]:
-        """Child rows matching the search; all of them if only the header matches."""
-        children = self._expander_child_rows(expander)
+        """Child rows matching the search; all of them if only the header matches.
+
+        A nested expander is matched the same way, so its own header counts.
+        """
         query = normalize_search_text(search_text)
-        matches = [row for row in children if query in self._search_text(row)]
+        matches = []
+        for child in self._expander_children(expander):
+            if isinstance(child, Adw.ExpanderRow):
+                matches.extend(self._matching_expander_rows(child, search_text))
+            elif self._searchable(child) and query in self._search_text(child):
+                matches.append(child)
         if matches:
             return matches
         header = f"{expander.get_title() or ''} {expander.get_subtitle() or ''}"
         if query in normalize_search_text(header):
-            return children
+            return self._expander_leaf_rows(expander)
         return []
 
     # --- navigation helpers (search results, home cards) -------------------
