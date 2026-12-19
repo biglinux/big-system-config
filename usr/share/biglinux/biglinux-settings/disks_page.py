@@ -176,6 +176,7 @@ class DisksPage(BaseSettingsPage):
         generation = self._load_generation
         command = model.bigmount_path()
         if command is None:
+            self._data = None
             self.body.set_sensitive(True)
             self._show_error(
                 _("A system component is missing"),
@@ -952,10 +953,12 @@ class DisksPage(BaseSettingsPage):
 
     def _hold(self, focus_key):
         """Hold the page until the read after a write: a read already in
-        flight shows the state from before it, so its answer is dropped."""
+        flight shows the state from before it, so its answer is dropped. The
+        window stays alive until the write reports its outcome."""
         self._focus_key = focus_key
         self.body.set_sensitive(False)
         self._load_generation += 1
+        self.main_window.change_started()
 
     def _write(self, argv, focus_key):
         """Run the helper in a worker, then read the real state again."""
@@ -975,6 +978,7 @@ class DisksPage(BaseSettingsPage):
         else:
             self._show_alert(_("The change was not saved"), body, detail)
         self.sync_all_switches_async()
+        self.main_window.change_finished()
         return False
 
     def _on_restart(self, _button):
@@ -1100,9 +1104,11 @@ class DisksPage(BaseSettingsPage):
         if result == "cancelled":
             self.main_window.show_toast(body)
             self.sync_all_switches_async()
+            self.main_window.change_finished()
         elif result == "alert":
             self._show_alert(heading, body, detail)
             self.sync_all_switches_async()
+            self.main_window.change_finished()
         else:
             # Ran: only the state read again says whether it worked
             self.sync_all_switches_async(lambda: self._after_repair(device, name))
@@ -1131,6 +1137,7 @@ class DisksPage(BaseSettingsPage):
                 + model.keeps_happening(),
                 f"{device}: state={status.get('state', '')} reason={status.get('reason', '')}",
             )
+        self.main_window.change_finished()
 
     def _show_alert(self, heading, body, detail=""):
         dialog = Adw.AlertDialog(heading=heading, body=body)
