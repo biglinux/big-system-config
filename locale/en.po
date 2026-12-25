@@ -1285,6 +1285,10 @@ msgstr ""
 msgid "View only: the disk has errors that need to be checked."
 msgstr "View only: the disk has errors that need to be checked."
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr "View only: another Linux on this computer is hibernated."
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr "View only: the system could not open this disk for saving."
@@ -1397,6 +1401,16 @@ msgid ""
 msgstr ""
 "If you use Windows: start it and shut it down while holding the Shift key as "
 "you click Shut down. Then start the computer in BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. Saving here before that could damage the "
+"files the other Linux left open."
+msgstr ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. Saving here before that could damage the "
+"files the other Linux left open."
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""

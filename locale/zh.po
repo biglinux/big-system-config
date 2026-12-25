@@ -1451,6 +1451,10 @@ msgstr "仅可查看：Windows 没有完全关机，或计算机意外断电。"
 msgid "View only: the disk has errors that need to be checked."
 msgstr "仅可查看：磁盘有错误，需要检查。"
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr ""
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr "仅可查看：系统无法以可保存的方式打开此磁盘。"
@@ -1559,6 +1563,13 @@ msgid ""
 msgstr ""
 "如果您使用 Windows：启动它，然后在按住 Shift 键的同时点击“关机”。之后再启动计"
 "算机，进入 BigLinux。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. Saving here before that could damage the "
+"files the other Linux left open."
+msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""
