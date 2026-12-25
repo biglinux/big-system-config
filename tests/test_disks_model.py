@@ -458,8 +458,9 @@ def test_hibernated_linux_is_started_not_blamed():
     assert model.needs_attention({"partitions": [partition]}, partition)
     _title, advice, copy_details = model.remedy(partition)
     assert "other Linux" in advice
-    assert "damaged:" not in advice
-    assert not copy_details
+    generic = {**partition, "status": {"state": "ro", "reason": "readonly-fallback"}}
+    assert advice != model.remedy(generic)[1]
+    assert copy_details
 
 
 def test_kernel_driver_only_where_available():

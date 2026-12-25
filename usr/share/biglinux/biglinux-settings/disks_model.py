@@ -836,10 +836,13 @@ def remedy(partition):
     if reason == "linux-hibernated":
         advice = _(
             "Now: start the other Linux and shut it down, without hibernating it. Then "
-            "start the computer in BigLinux. Saving here before that could damage the "
-            "files the other Linux left open."
+            "start the computer in BigLinux. The files it saved last may be missing here "
+            "until then, and saving here before that could damage the ones it left open."
+            "\n\n"
+            "If that Linux is no longer on this computer, copy the details and ask for "
+            "help on the BigLinux forum."
         )
-        return how, still_there + "\n\n" + advice, False
+        return how, still_there + "\n\n" + advice, True
     return (
         how,
         _(
