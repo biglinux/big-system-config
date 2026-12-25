@@ -1508,6 +1508,10 @@ msgstr ""
 msgid "View only: the disk has errors that need to be checked."
 msgstr "閲覧のみ: ディスクにチェックが必要なエラーがあります。"
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr ""
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr "閲覧のみ: システムがこのディスクを保存できる状態で開けませんでした。"
@@ -1625,6 +1629,16 @@ msgstr ""
 "Windows をお使いの場合は、Windows を起動し、Shift キーを押しながら「シャット"
 "ダウン」をクリックして終了してください。そのあと、BigLinux でコンピューターを"
 "起動します。"
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. The files it saved last may be missing here "
+"until then, and saving here before that could damage the ones it left open.\n"
+"\n"
+"If that Linux is no longer on this computer, copy the details and ask for "
+"help on the BigLinux forum."
+msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""

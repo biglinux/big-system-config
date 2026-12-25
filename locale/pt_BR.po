@@ -1289,6 +1289,10 @@ msgstr ""
 msgid "View only: the disk has errors that need to be checked."
 msgstr "Só para ver: o disco tem erros que precisam ser verificados."
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr "Só para ver: outro Linux deste computador está hibernado."
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr "Só para ver: o sistema não conseguiu abrir este disco para salvar."
@@ -1404,6 +1408,23 @@ msgid ""
 msgstr ""
 "Se você usa o Windows: inicie-o e desligue-o segurando a tecla Shift ao "
 "clicar em Desligar. Depois ligue o computador no BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. The files it saved last may be missing here "
+"until then, and saving here before that could damage the ones it left open.\n"
+"\n"
+"If that Linux is no longer on this computer, copy the details and ask for "
+"help on the BigLinux forum."
+msgstr ""
+"Agora: inicie o outro Linux e desligue-o, sem hibernar. Depois, ligue o "
+"computador no BigLinux. Até lá, os últimos arquivos salvos por ele podem não "
+"aparecer aqui, e salvar aqui antes disso poderia danificar os que ele deixou "
+"abertos.\n"
+"\n"
+"Se esse Linux não está mais neste computador, copie os detalhes e peça ajuda "
+"no fórum do BigLinux."
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""

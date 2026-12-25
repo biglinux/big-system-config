@@ -1477,6 +1477,10 @@ msgstr "לצפייה בלבד: Windows לא כובתה לגמרי, או שהחש
 msgid "View only: the disk has errors that need to be checked."
 msgstr "לצפייה בלבד: בדיסק יש שגיאות שצריך לבדוק."
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr ""
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr "לצפייה בלבד: המערכת לא הצליחה לפתוח את הדיסק הזה לשמירה."
@@ -1586,6 +1590,16 @@ msgid ""
 msgstr ""
 "אם אתם משתמשים ב־Windows: הפעילו אותה וכבו אותה בזמן שאתם מחזיקים את מקש "
 "Shift לחוץ ולוחצים על „כיבוי”. אחר כך הפעילו את המחשב ב־BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. The files it saved last may be missing here "
+"until then, and saving here before that could damage the ones it left open.\n"
+"\n"
+"If that Linux is no longer on this computer, copy the details and ask for "
+"help on the BigLinux forum."
+msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""

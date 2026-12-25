@@ -1491,6 +1491,10 @@ msgstr ""
 msgid "View only: the disk has errors that need to be checked."
 msgstr "보기 전용: 디스크에 검사가 필요한 오류가 있습니다."
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr ""
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr "보기 전용: 시스템이 저장할 수 있도록 이 디스크를 열지 못했습니다."
@@ -1604,6 +1608,16 @@ msgid ""
 msgstr ""
 "Windows를 사용한다면 Windows를 시작한 다음, Shift 키를 누른 채로 시스템 종료"
 "를 클릭해 끄세요. 그런 다음 컴퓨터를 BigLinux로 시작하세요."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. The files it saved last may be missing here "
+"until then, and saving here before that could damage the ones it left open.\n"
+"\n"
+"If that Linux is no longer on this computer, copy the details and ask for "
+"help on the BigLinux forum."
+msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""

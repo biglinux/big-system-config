@@ -1500,6 +1500,10 @@ msgstr ""
 msgid "View only: the disk has errors that need to be checked."
 msgstr "Kun til visning: disken har fejl, der skal kontrolleres."
 
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid "View only: another Linux on this computer is hibernated."
+msgstr ""
+
 #: usr/share/biglinux/biglinux-settings/disks_model.py:563
 msgid "View only: the system could not open this disk for saving."
 msgstr ""
@@ -1617,6 +1621,16 @@ msgstr ""
 "Hvis du bruger Windows: start det, og luk det ned, mens du holder Shift-"
 "tasten nede, når du klikker på Luk computeren. Start derefter computeren i "
 "BigLinux."
+
+#: usr/share/biglinux/biglinux-settings/disks_model.py
+msgid ""
+"Now: start the other Linux and shut it down, without hibernating it. Then "
+"start the computer in BigLinux. The files it saved last may be missing here "
+"until then, and saving here before that could damage the ones it left open.\n"
+"\n"
+"If that Linux is no longer on this computer, copy the details and ask for "
+"help on the BigLinux forum."
+msgstr ""
 
 #: usr/share/biglinux/biglinux-settings/disks_model.py:688
 msgid ""
