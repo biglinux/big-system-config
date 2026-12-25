@@ -232,18 +232,20 @@ def test_view_only_text_by_reason():
             }
         )
 
-    # One text for Windows left open; its own for a power cut, for errors,
-    # for any other driver choice and for protection the person chose
+    # One text for Windows left open; its own for a power cut, for errors, for
+    # another hibernated Linux, for any other driver choice and for protection
+    # the person chose
     windows = text("ntfs-hibernated")
     assert text("ntfs-unclean") == windows
     texts = {
         windows,
         text("ntfs-readonly"),
         text("ntfs-inconsistent"),
+        text("linux-hibernated"),
         text("readonly-fallback"),
         text("readonly-setting"),
     }
-    assert len(texts) == 5
+    assert len(texts) == 6
     # Only the chosen protection is not a problem, and it names the folder
     assert "/mnt/Win" in text("readonly-setting")
 
@@ -444,6 +446,20 @@ def test_kernel_driver_texts():
     assert model.status_text(kernel) != model.status_text(other)
     assert "Check" in model.remedy(kernel)[1]
     assert "Shift" in model.remedy(other)[1]
+
+
+def test_hibernated_linux_is_started_not_blamed():
+    partition = {
+        "decision": "mount",
+        "status": {"state": "ro", "reason": "linux-hibernated"},
+        "mountpoints": ["/mnt/Dados"],
+        "effective": {"READONLY": "no"},
+    }
+    assert model.needs_attention({"partitions": [partition]}, partition)
+    _title, advice, copy_details = model.remedy(partition)
+    assert "other Linux" in advice
+    assert "damaged:" not in advice
+    assert not copy_details
 
 
 def test_kernel_driver_only_where_available():
